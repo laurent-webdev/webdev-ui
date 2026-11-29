@@ -26,7 +26,7 @@ Les règles sont dans `CLAUDE.md` (Nommage, Variables CSS, Couleurs, Système de
 - Tout dans `@layer components { … }`, ordre du fichier : `:root` → boucle `.theme-*` → forme commune → éléments → variantes → tailles → états (en nesting `&:hover`).
 - Boucle `@each $color in primary, secondary, accent, success, danger, warning, info, neutral, inverse` écrite en entier, comme le bouton ; seulement les tokens dont le composant se sert.
 - Le défaut et les variantes partagent un même sélecteur pour la forme commune (`.<nom>, .<nom>-solid, …`).
-- Focus, désactivé, transitions : copier la forme de `_button.scss` (`var(--<nom>-theme-emphasis, currentColor)`, `opacity: var(--disabled-opacity)` + `pointer-events: none`).
+- Focus et désactivé : copier la forme de `_button.scss` (`var(--<nom>-theme-emphasis, currentColor)`, `opacity: var(--disabled-opacity)` + `pointer-events: none`) ; pas de transition au survol ni au clic.
 - Tailles : chaque taille réécrit les variables du `:root` sur sa classe, valeurs en dur, `-md` compris.
 - Commentaires d'une ligne, qui disent le pourquoi, jamais d'où vient la valeur.
 - Puis ajouter `@use '<nom>';` dans `src/scss/components/_index.scss`, à sa place alphabétique.

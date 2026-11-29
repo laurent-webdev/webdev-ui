@@ -75,9 +75,6 @@
     // Hover : la ligne sous la souris, plus marquée qu'une rayure ; après striped pour passer devant
     .table-hover {
         > tbody > tr {
-            transition-property: background-color;
-            transition-duration: var(--transition-duration);
-
             &:hover {
                 background-color: color-mix(in srgb, var(--table-theme-subtle, var(--color-neutral-subtle)), var(--table-theme-color, var(--color-neutral)) var(--state-mix-strong));
             }

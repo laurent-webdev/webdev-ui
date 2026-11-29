@@ -43,8 +43,6 @@
         background-color: transparent;
         color: inherit;
         text-wrap: nowrap;
-        transition-property: background-color;
-        transition-duration: var(--transition-duration);
 
         // Seul le fond change : un voile transparent de la couleur du thème, léger au survol, renforcé au clic, comme list ;
         // le texte de la page y reste lisible

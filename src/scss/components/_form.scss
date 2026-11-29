@@ -16,6 +16,7 @@
         // Switch : la largeur vaut deux fois la hauteur
         --form-switch-height: 1.25rem;
         --form-switch-border-width: var(--border-width);
+        --form-switch-transition-duration: 0.15s;
     }
 
     // Une classe par couleur : hérité, un .theme-* sur un parent colore tous ses champs, ses switchs, ses range, ses cases et ses boutons radio
@@ -217,7 +218,7 @@
         // Son milieu sur le milieu des capitales du texte (middle : celui des minuscules, plus bas)
         vertical-align: calc(0.5cap - var(--form-switch-height) / 2);
         transition-property: background-color, border-color;
-        transition-duration: var(--transition-duration);
+        transition-duration: var(--form-switch-transition-duration);
 
         // Le curseur rond : un élément plutôt qu'une image, pour suivre le thème et le texte
         &::before {
@@ -228,7 +229,7 @@
             border-radius: 50%;
             background-color: currentColor;
             transition-property: margin-inline-start, background-color;
-            transition-duration: var(--transition-duration);
+            transition-duration: var(--form-switch-transition-duration);
         }
 
         // Allumé : le curseur se déplace de la hauteur (la largeur moins la hauteur)

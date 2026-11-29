@@ -30,8 +30,6 @@
         padding: 0;
         border: var(--btn-close-border-width) solid transparent;
         border-radius: var(--btn-close-border-radius);
-        transition-property: background-color, border-color, color;
-        transition-duration: var(--transition-duration);
 
         // La croix : un masque SVG sur ::before, de la couleur du texte de la variante ; un trait de 2px à toutes les tailles (non-scaling-stroke)
         &::before {

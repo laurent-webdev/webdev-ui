@@ -67,8 +67,6 @@
             // À la fin, la place de la flèche
             padding-inline: var(--accordion-padding-inline) calc(var(--accordion-padding-inline) * 2 + 0.5em);
             font-weight: var(--heading-font-weight);
-            transition-property: background-color, color;
-            transition-duration: var(--transition-duration);
 
             // Safari garde son triangle sans cette règle
             &::-webkit-details-marker {

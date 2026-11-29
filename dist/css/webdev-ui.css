@@ -237,7 +237,6 @@
   --focus-outline-width: 2px;
   --focus-outline-offset: 1px;
   --disabled-opacity: 0.5;
-  --transition-duration: 0.15s;
 }
 
 @layer base {
@@ -715,8 +714,6 @@
     padding-block: var(--accordion-padding-block);
     padding-inline: var(--accordion-padding-inline) calc(var(--accordion-padding-inline) * 2 + 0.5em);
     font-weight: var(--heading-font-weight);
-    transition-property: background-color, color;
-    transition-duration: var(--transition-duration);
   }
   .accordion > details > summary::-webkit-details-marker, .accordion-solid > details > summary::-webkit-details-marker, .accordion-subtle > details > summary::-webkit-details-marker, .accordion-outline > details > summary::-webkit-details-marker {
     display: none;
@@ -1098,8 +1095,6 @@
     padding: 0;
     border: var(--btn-close-border-width) solid transparent;
     border-radius: var(--btn-close-border-radius);
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--transition-duration);
   }
   .btn-close::before, .btn-close-solid::before, .btn-close-subtle::before, .btn-close-outline::before {
     content: "";
@@ -1270,8 +1265,6 @@
     padding-inline: var(--btn-padding-inline);
     border: var(--btn-border-width) solid transparent;
     border-radius: var(--btn-border-radius);
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--transition-duration);
   }
   .btn:focus-visible, .btn-solid:focus-visible, .btn-outline:focus-visible, .btn-subtle:focus-visible, .btn-text:focus-visible, .btn-link:focus-visible {
     outline: var(--focus-outline-width) solid var(--btn-theme-emphasis, currentColor);
@@ -1873,8 +1866,6 @@
     color: inherit;
     text-align: start;
     text-decoration: none;
-    transition-property: background-color;
-    transition-duration: var(--transition-duration);
   }
   .dropdown-item:hover {
     background-color: color-mix(in oklch, var(--dropdown-theme-color) var(--state-mix-soft), transparent);
@@ -1915,6 +1906,7 @@
     --form-field-gap: 0.5rem;
     --form-switch-height: 1.25rem;
     --form-switch-border-width: var(--border-width);
+    --form-switch-transition-duration: 0.15s;
   }
   .theme-primary {
     --form-theme-color: var(--color-primary);
@@ -2104,7 +2096,7 @@
     border-radius: 50rem;
     vertical-align: calc(0.5cap - var(--form-switch-height) / 2);
     transition-property: background-color, border-color;
-    transition-duration: var(--transition-duration);
+    transition-duration: var(--form-switch-transition-duration);
   }
   .form-switch::before, .form-switch-solid::before {
     content: "";
@@ -2114,7 +2106,7 @@
     border-radius: 50%;
     background-color: currentColor;
     transition-property: margin-inline-start, background-color;
-    transition-duration: var(--transition-duration);
+    transition-duration: var(--form-switch-transition-duration);
   }
   .form-switch:checked::before, .form-switch-solid:checked::before {
     margin-inline-start: var(--form-switch-height);
@@ -2342,8 +2334,6 @@
     color: inherit;
     text-align: start;
     text-decoration: none;
-    transition-property: background-color;
-    transition-duration: var(--transition-duration);
   }
   .list-item:hover {
     background-color: color-mix(in oklch, var(--list-theme-color) var(--state-mix-soft), transparent);
@@ -2511,8 +2501,6 @@
     color: inherit;
     text-align: start;
     text-decoration: none;
-    transition-property: background-color;
-    transition-duration: var(--transition-duration);
   }
   .navbar-item:hover {
     background-color: color-mix(in oklch, var(--navbar-theme-color) var(--state-mix-soft), transparent);
@@ -2731,8 +2719,6 @@
     color: inherit;
     text-align: center;
     text-decoration: none;
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--transition-duration);
   }
   .pagination-item:focus-visible {
     outline: var(--focus-outline-width) solid var(--pagination-theme-emphasis, currentColor);
@@ -2906,8 +2892,6 @@
     background-color: transparent;
     color: inherit;
     text-wrap: nowrap;
-    transition-property: background-color;
-    transition-duration: var(--transition-duration);
   }
   .tab-item:hover {
     background-color: color-mix(in oklch, var(--tab-theme-color) var(--state-mix-soft), transparent);
@@ -3025,10 +3009,6 @@
   }
   .table-striped > tbody > tr:nth-child(odd) {
     background-color: color-mix(in srgb, var(--table-theme-subtle, var(--color-neutral-subtle)), var(--table-theme-color, var(--color-neutral)) var(--state-mix-soft));
-  }
-  .table-hover > tbody > tr {
-    transition-property: background-color;
-    transition-duration: var(--transition-duration);
   }
   .table-hover > tbody > tr:hover {
     background-color: color-mix(in srgb, var(--table-theme-subtle, var(--color-neutral-subtle)), var(--table-theme-color, var(--color-neutral)) var(--state-mix-strong));

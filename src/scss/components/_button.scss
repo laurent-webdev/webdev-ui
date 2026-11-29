@@ -32,8 +32,6 @@
         padding-inline: var(--btn-padding-inline);
         border: var(--btn-border-width) solid transparent;
         border-radius: var(--btn-border-radius);
-        transition-property: background-color, border-color, color;
-        transition-duration: var(--transition-duration);
 
         // Couleur du thème en emphasis : visible sur le fond de page, même pour neutral ou warning ; sans thème, celle du texte
         &:focus-visible {
