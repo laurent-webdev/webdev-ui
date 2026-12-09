@@ -49,7 +49,11 @@ Avec Claude Code, dans n'importe quel projet : le skill `skills/webdev-ui/` lui 
 ln -s "$PWD/skills/webdev-ui" ~/.claude/skills/webdev-ui
 ```
 
-Sur une autre machine, copier le dossier `skills/webdev-ui` dans `~/.claude/skills/`.
+Sans le dépôt : télécharger `webdev-ui-skill.zip` depuis l'accueil de la doc (fait à chaque téléchargement, toujours à jour), puis :
+
+```bash
+unzip -o webdev-ui-skill.zip -d ~/.claude/skills/
+```
 
 Navigateurs : les versions à jour depuis fin 2025 (Baseline 2025), sur ordinateur et sur téléphone. Le détail est sur la page d'accueil de la doc.
 

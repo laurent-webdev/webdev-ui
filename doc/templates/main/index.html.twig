@@ -11,7 +11,7 @@
     </div>
 
     <h2 class="mt-12">Installer</h2>
-    <p class="mt-2">Deux façons, toujours la dernière version.</p>
+    <p class="mt-2">Trois façons, toujours la dernière version.</p>
 
     <h3 class="fs-md mt-6">Les deux fichiers</h3>
     <p class="mt-2">Le CSS et le JS, déjà compilés, à mettre dans le site. Le JS ne sert qu'aux onglets, aux toasts et à la fermeture animée des dialogues et des drawers.</p>
@@ -29,6 +29,16 @@
     <p class="mt-2">Les sources SCSS et TypeScript, sur <a class="link" href="https://github.com/laurent-webdev/webdev-ui">GitHub</a> : pour changer les breakpoints ou lire le code. Les fichiers compilés sont dans <code>dist/</code>.</p>
     {% set code %}
         git clone https://github.com/laurent-webdev/webdev-ui.git
+    {% endset %}
+    {{ include('_code.html.twig', {code: code, language: 'bash'}) }}
+
+    <h3 class="fs-md mt-6">Le skill pour Claude Code</h3>
+    <p class="mt-2">Claude Code écrit alors le HTML avec les bonnes classes, dans n'importe quel projet : il a les règles, la doc de chaque composant, les deux fichiers et un script qui repère les classes inventées (souvent celles de Bootstrap ou de Tailwind).</p>
+    <div class="d-flex flex-wrap-wrap gap-3 mt-4">
+        <a class="btn" href="{{ path('app_skill_zip') }}" download="webdev-ui-skill.zip">Télécharger webdev-ui-skill.zip</a>
+    </div>
+    {% set code %}
+        unzip -o webdev-ui-skill.zip -d ~/.claude/skills/
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'bash'}) }}
 
