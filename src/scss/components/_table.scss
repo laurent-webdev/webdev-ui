@@ -33,13 +33,12 @@
             text-align: inherit;
         }
 
-        // En haut : une cellule sur plusieurs lignes se lit avec ses voisines ; th aligné comme td, centré en natif
+        // th aligné comme td, centré en natif ; en hauteur, le milieu natif (vertical-align-top sur le <tbody> pour le haut)
         > :is(thead, tbody, tfoot) > tr > :is(th, td) {
             padding-block: var(--table-cell-padding-block);
             padding-inline: var(--table-cell-padding-inline);
             border-block-end: var(--table-border-width) solid var(--table-theme-subtle-border, var(--border-color));
             text-align: inherit;
-            vertical-align: top;
         }
     }
 

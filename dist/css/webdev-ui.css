@@ -2995,7 +2995,6 @@
     padding-inline: var(--table-cell-padding-inline);
     border-block-end: var(--table-border-width) solid var(--table-theme-subtle-border, var(--border-color));
     text-align: inherit;
-    vertical-align: top;
   }
   .table-responsive {
     position: relative;

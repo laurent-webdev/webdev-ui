@@ -19,7 +19,7 @@
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
     <h2 class="mt-10">Dans un tableau</h2>
-    <p class="mt-2">Une cellule est centrée par défaut ; <code>table</code> met déjà ses cellules en haut.</p>
+    <p class="mt-2">Une cellule est centrée par défaut, dans <code>table</code> aussi ; sur un <code>&lt;tbody&gt;</code> ou un <code>&lt;tr&gt;</code>, la classe vaut pour toutes ses cellules (sans effet sur le <code>&lt;table&gt;</code>).</p>
     {% set code %}
         <table>
             <tbody>

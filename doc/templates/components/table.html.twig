@@ -137,6 +137,36 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-6'}) }}
 
+    <h2 class="mt-10">Cellules sur plusieurs lignes</h2>
+    <p class="mt-2">Les cellules sont centrées en hauteur, comme en natif ; <code>vertical-align-top</code> sur le <code>&lt;tbody&gt;</code> les met en haut (sur un <code>&lt;tr&gt;</code> pour une ligne, sur une cellule pour elle seule).</p>
+    {% set code %}
+        <div class="table-responsive" role="region" aria-labelledby="livraisons-legende" tabindex="0">
+            <table class="table">
+                <caption id="livraisons-legende">Centrées (par défaut)</caption>
+                <thead>
+                    <tr><th scope="col">Client</th><th scope="col">Adresse</th><th scope="col" class="text-align-end">Colis</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Durand</th><td>12 rue des Lilas<br>Bâtiment B, 3e étage<br>33000 Bordeaux</td><td class="text-align-end">2</td></tr>
+                    <tr><th scope="row">Martin</th><td>4 place du Marché<br>69002 Lyon</td><td class="text-align-end">1</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-responsive" role="region" aria-labelledby="livraisons-haut-legende" tabindex="0">
+            <table class="table">
+                <caption id="livraisons-haut-legende">En haut</caption>
+                <thead>
+                    <tr><th scope="col">Client</th><th scope="col">Adresse</th><th scope="col" class="text-align-end">Colis</th></tr>
+                </thead>
+                <tbody class="vertical-align-top">
+                    <tr><th scope="row">Durand</th><td>12 rue des Lilas<br>Bâtiment B, 3e étage<br>33000 Bordeaux</td><td class="text-align-end">2</td></tr>
+                    <tr><th scope="row">Martin</th><td>4 place du Marché<br>69002 Lyon</td><td class="text-align-end">1</td></tr>
+                </tbody>
+            </table>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: 'd-grid gap-6'}) }}
+
     <h2 class="mt-10">Trop large pour l'écran</h2>
     <p class="mt-2"><code>table-responsive</code> sur le <code>&lt;div&gt;</code> autour : le tableau défile dedans, ses <code>visually-hidden</code> aussi, la page ne déborde pas. <code>tabindex="0"</code> : les flèches le font défiler.</p>
     {% set code %}
@@ -217,6 +247,15 @@
         <td class="fw-bold">Montant</td>
         <!-- Oui -->
         <th scope="col">Montant</th>
+    {% endset %}
+    {{ include('_code.html.twig', {code: code}) }}
+    {% set code %}
+        <!-- Non : sans effet sur le <table>, le navigateur centre le <tbody> et ses cellules en héritent -->
+        <table class="table vertical-align-top">…</table>
+        <!-- Oui -->
+        <table class="table">
+            <tbody class="vertical-align-top">…</tbody>
+        </table>
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
     {% set code %}
