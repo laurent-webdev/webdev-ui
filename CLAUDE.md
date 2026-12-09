@@ -158,6 +158,7 @@ Architecture ITCSS, modules Sass (`@use` / `@forward`, jamais `@import`).
 
 - Site Symfony dans `doc/` : un contrôleur par section (`MainController` : `/` et `/test` ; `CustomController`, `ComponentController`, `LayoutController`, `UtilityController`, `TemplateController`), une méthode et un template par page (`templates/<section>/<nom>.html.twig`), **une page par fichier SCSS**. Ses règles (plan d'une page, exemples, blocs de code) et le fonctionnement du site : `.claude/rules/doc.md`.
 - **Chaque composant a sa page, et n'est terminé que quand elle existe** : HTML minimal, variables et comment les changer (défaut, taille, un élément), variantes, tailles, accessibilité, **exemples, contre-exemples et limites**. Les contre-exemples sont en code, jamais affichés (Lighthouse doit rester à 100).
+- **Skill `skills/webdev-ui/`** : pour utiliser le framework dans un autre projet avec Claude Code. `SKILL.md` et `scripts/` s'écrivent à la main (le nommage et le thème suivent ce fichier : changer les deux ensemble) ; `references/` (les pages de la doc) et `assets/` (les `.min` de `dist/`) sont écrits par `php bin/console app:skill` (dans `doc/`), à relancer quand une page ou `dist/` change : ils vont dans le même commit.
 
 ## Façon de travailler
 
@@ -183,4 +184,4 @@ Architecture ITCSS, modules Sass (`@use` / `@forward`, jamais `@import`).
 - **Grille sur petit écran** : 12 colonnes = 11 espaces, largeur minimum ; en essai : `--grid-gap` à 1rem et `gap-*` pour les cas serrés.
 - **Focus sur un fond plein** : en sombre, le contour emphasis d'un bouton `-solid` d'un autre thème, ou d'une croix `btn-close-solid` du même thème, posé sur un fond plein (`toast-solid`, `dialog-solid`, `alert-solid`) est sous 3:1 : à revoir avec les couleurs.
 - **Voile transparent ou fond opaque** (liste, et les autres composants à voile) : à trancher ; essai d'une liste opaque (survol `-subtle`, clic et en cours mélangés à la couleur, comme `pagination-subtle`) annulé.
-- **À trancher aussi** : `.btn` ou `.button` (le code utilise `.btn`) ; `btn-close` à 24px (20px demandé, sous la cible tactile minimale) ; retrait de `btn-text` ; navigateurs supportés (`:has()`, `popover`, `command`, positionnement par ancre déjà utilisé) ; nom du projet (les fichiers `webdev-ui.*` le suivront).
+- **À trancher aussi** : `.btn` ou `.button` (le code utilise `.btn`) ; `btn-close` à 24px (20px demandé, sous la cible tactile minimale) ; retrait de `btn-text` ; navigateurs supportés (`:has()`, `popover`, `command`, positionnement par ancre déjà utilisé) ; nom du projet (les fichiers `webdev-ui.*` et le skill le suivront).

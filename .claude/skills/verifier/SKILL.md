@@ -19,10 +19,11 @@ docker exec -w /app webdev-ui npm run typecheck
 
 ```bash
 docker exec -w /app webdev-ui npm run build
-git status --short dist/
+docker exec -w /app/doc webdev-ui php bin/console app:skill
+git status --short dist/ skills/
 ```
 
-`dist/` est versionné : si `src/` a changé, le `dist/` recompilé va dans le même commit. Le `DeprecationWarning` (`fs.Stats`) vient de gulp 4 sous Node 24, sans effet.
+`dist/` est versionné : si `src/` a changé, le `dist/` recompilé va dans le même commit. Pareil pour `skills/webdev-ui/references/` et `assets/`, regénérés depuis la doc et `dist/`. Le `DeprecationWarning` (`fs.Stats`) vient de gulp 4 sous Node 24, sans effet.
 
 ## 3. Validateur W3C (toutes les pages)
 

@@ -16,8 +16,8 @@ final class DocPages
     // Les balises dans le texte d'un paragraphe ; les autres sont des blocs
     private const INLINE = ['a', 'abbr', 'b', 'br', 'code', 'em', 'i', 'kbd', 'mark', 'q', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var', 'wbr'];
 
-    // La grille des contrastes, en fin de page : sans code, rien à lire
-    private const SKIPPED_HEADING = 'Toutes les combinaisons';
+    // Les grilles des contrastes, en fin de page : sans code, rien à lire
+    private const SKIPPED_HEADINGS = ['Toutes les combinaisons', 'Toutes les couleurs'];
 
     // La page en cours de conversion et le début de ses adresses (https://exemple.fr), pour rendre les liens absolus
     private string $url = '';
@@ -126,7 +126,7 @@ final class DocPages
         return [...$blocks, ...$this->paragraph($inline)];
     }
 
-    // Retire la grille des contrastes et les titres restés vides (leur contenu était une démo)
+    // Retire les grilles des contrastes et les titres restés vides (leur contenu était une démo)
     private function clean(array $blocks): array
     {
         $kept = [];
@@ -135,7 +135,7 @@ final class DocPages
             if ($block['level'] !== null && $skipUnder !== null && $block['level'] <= $skipUnder) {
                 $skipUnder = null;
             }
-            if ($block['level'] !== null && ($block['heading'] ?? '') === self::SKIPPED_HEADING) {
+            if ($block['level'] !== null && in_array($block['heading'] ?? '', self::SKIPPED_HEADINGS, true)) {
                 $skipUnder = $block['level'];
             }
             if ($skipUnder === null) {

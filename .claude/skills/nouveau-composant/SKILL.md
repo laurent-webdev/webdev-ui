@@ -66,3 +66,4 @@ Les règles sont dans `CLAUDE.md` (Nommage, Variables CSS, Couleurs, Système de
 - « Ordre de travail » : passer le composant de « À faire » à « Faits ».
 - `.claude/rules/components.md` : une puce de une ou deux lignes (le HTML, ce qui le distingue, le pourquoi d'un choix inhabituel). Pas de mesures ni d'essais : ils vont dans le commit.
 - Un point non tranché va dans « Décisions en attente ».
+- `skills/webdev-ui/SKILL.md` : sa ligne dans le tableau « Composants » (et dans « Réflexes à oublier » si Bootstrap a le même composant sous un autre nom), puis `php bin/console app:skill` dans `doc/`.

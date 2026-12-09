@@ -43,6 +43,14 @@ Changer les breakpoints demande les sources SCSS (ce dépôt) et un SCSS à comp
 
 Pour une IA : la doc publie `/llms.txt` (le sommaire et l'essentiel pour écrire du HTML avec le framework) et `/llms-full.txt` (toute la doc en Markdown).
 
+Avec Claude Code, dans n'importe quel projet : le skill `skills/webdev-ui/` lui donne les règles, la doc de chaque composant, les deux fichiers à installer et un script qui repère les classes inventées (souvent celles de Bootstrap ou de Tailwind). Pour l'avoir dans tous tes projets, un lien vers le dossier, qui reste ainsi à jour :
+
+```bash
+ln -s "$PWD/skills/webdev-ui" ~/.claude/skills/webdev-ui
+```
+
+Sur une autre machine, copier le dossier `skills/webdev-ui` dans `~/.claude/skills/`.
+
 Navigateurs : les versions à jour depuis fin 2025 (Baseline 2025), sur ordinateur et sur téléphone. Le détail est sur la page d'accueil de la doc.
 
 ## Le dépôt
@@ -52,6 +60,7 @@ src/scss/   les sources SCSS (settings, tools, reset, base, layout, components, 
 src/ts/     le JS des composants qui en ont besoin (dialog, tab, toast)
 dist/       les fichiers compilés, versionnés : webdev-ui.css, webdev-ui.js et leurs .min
 doc/        le site de documentation (Symfony), qui sert aussi de démo
+skills/     le skill Claude Code pour utiliser le framework dans un autre projet
 ```
 
 ## Prérequis
