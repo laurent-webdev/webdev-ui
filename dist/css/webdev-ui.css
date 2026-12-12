@@ -3106,19 +3106,25 @@
   }
   .toast-container > * {
     pointer-events: auto;
-    animation: toast-hide var(--toast-transition-duration) var(--toast-duration) forwards;
+    animation: toast-hide var(--toast-transition-duration) var(--toast-duration) both, toast-show var(--toast-transition-duration);
   }
   .toast-container > *:hover, .toast-container > *:focus-within {
-    animation-play-state: paused;
+    animation-play-state: paused, running;
   }
-  .toast-container > :has(a[href], button:not([data-toast-close])) {
-    animation: none;
+  .toast-container > :where(:has(a[href], button:not([data-toast-close]))) {
+    animation-name: none, toast-show;
   }
   .toast-container > * + * {
     margin-block-start: 0.5rem;
   }
   .toast-container-top {
     inset-block: var(--toast-inset) auto;
+  }
+  .toast-container-top > * {
+    animation-name: toast-hide, toast-show-top;
+  }
+  .toast-container-top > :where(:has(a[href], button:not([data-toast-close]))) {
+    animation-name: none, toast-show-top;
   }
   .toast-container-start {
     inset-inline: var(--toast-inset) auto;
@@ -3132,24 +3138,12 @@
     border: var(--toast-border-width) solid var(--border-color);
     border-radius: var(--toast-border-radius);
     box-shadow: var(--box-shadow-lg);
-    transition-property: opacity, translate;
-    transition-duration: var(--toast-transition-duration);
   }
   .toast > :is(.btn-close, .btn-close-solid, .btn-close-subtle, .btn-close-outline):last-child, .toast-solid > :is(.btn-close, .btn-close-solid, .btn-close-subtle, .btn-close-outline):last-child, .toast-subtle > :is(.btn-close, .btn-close-solid, .btn-close-subtle, .btn-close-outline):last-child, .toast-outline > :is(.btn-close, .btn-close-solid, .btn-close-subtle, .btn-close-outline):last-child {
     margin-inline-start: auto;
   }
   .toast[data-closing], .toast-solid[data-closing], .toast-subtle[data-closing], .toast-outline[data-closing] {
-    animation: none;
-    opacity: 0;
-  }
-  @starting-style {
-    .toast, .toast-solid, .toast-subtle, .toast-outline {
-      opacity: 0;
-      translate: 0 1rem;
-    }
-    .toast-container-top > * {
-      translate: 0 -1rem;
-    }
+    animation: toast-close var(--toast-transition-duration) forwards;
   }
   .toast {
     background-color: var(--color-background);
@@ -3169,10 +3163,30 @@
     background-color: var(--color-background);
     color: var(--toast-theme-emphasis);
   }
+  @keyframes toast-show {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  @keyframes toast-show-top {
+    from {
+      opacity: 0;
+      translate: 0 -1rem;
+    }
+  }
   @keyframes toast-hide {
+    from {
+      opacity: 1;
+    }
     to {
       opacity: 0;
       visibility: hidden;
+    }
+  }
+  @keyframes toast-close {
+    to {
+      opacity: 0;
     }
   }
 }

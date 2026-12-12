@@ -30,7 +30,7 @@ export default class Toast {
         if (!toast || toast.hasAttribute('data-closing')) return;
 
         toast.setAttribute('data-closing', '');
-        // getAnimations() lance la transition de data-closing ; allSettled : retiré aussi si elle est interrompue
+        // getAnimations() lance l'animation de data-closing ; allSettled : retiré aussi si elle est interrompue
         Promise.allSettled(toast.getAnimations().map(animation => animation.finished)).then(() => toast.remove());
     }
 
