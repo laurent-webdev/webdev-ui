@@ -28,6 +28,7 @@ Une page par fichier, dans le dossier de sa section.
 - [Tab](components/tab.md) : Une rangée d'onglets qui affichent un panneau à la fois. Le HTML porte l'état de départ, le JavaScript du framework le change au clic et au clavier.
 - [Table](components/table.md) : Un tableau de données natif : `table` sur le `<table>`, les autres balises sans classe. Des options qui se combinent, trois tailles, un `.theme-*` pour la couleur.
 - [Toast](components/toast.md) : Des messages courts qui s'empilent dans un coin de l'écran, puis se ferment seuls. Le site ajoute le toast dans un conteneur ; le minuteur est en CSS.
+- [Tooltip](components/tooltip.md) : Un court texte qui s'affiche au survol ou au focus clavier d'un bouton ou d'un lien : un `popover` natif, ouvert et fermé par le JavaScript du framework. Échap le ferme.
 
 ## Mise en page
 

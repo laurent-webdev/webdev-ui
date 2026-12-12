@@ -1,0 +1,75 @@
+@use '../settings/colors';
+
+@layer components {
+
+    :root {
+        // Forme
+        --tooltip-padding-block: 0.25rem;
+        --tooltip-padding-inline: 0.5rem;
+        --tooltip-max-width: 15rem;
+        --tooltip-border-radius: var(--border-radius-md);
+        --tooltip-border-width: var(--border-width);
+    }
+
+    // Une classe par couleur : hérité, un .theme-* sur un parent colore tous ses tooltips
+    @each $color in colors.$colors {
+        .theme-#{$color} {
+            --tooltip-theme-color: var(--color-#{$color});
+            --tooltip-theme-contrast: var(--color-#{$color}-contrast);
+            --tooltip-theme-subtle: var(--color-#{$color}-subtle);
+            --tooltip-theme-emphasis: var(--color-#{$color}-emphasis);
+        }
+    }
+
+    // Forme commune : un popover="manual" ouvert par tooltip.ts, dans le top layer, jamais coupé par un parent, sans z-index
+    .tooltip, .tooltip-solid, .tooltip-subtle {
+        // Placé contre l'écran : sous une barre collée en haut de l'écran, il passe dessous au lieu de sortir de l'écran
+        position: fixed;
+        // Au-dessus de son bouton (l'ancre donnée par tooltip.ts), centré ; sinon dessous ; trop près d'un bord, aligné sur un côté du bouton
+        position-area: block-start;
+        position-try-fallbacks: flip-block, block-start span-inline-end, block-start span-inline-start, block-end span-inline-end, block-end span-inline-start;
+        margin-block: 0.25rem;
+        max-width: var(--tooltip-max-width);
+        padding-block: var(--tooltip-padding-block);
+        padding-inline: var(--tooltip-padding-inline);
+        // Natif du popover : une barre de défilement ; visible, le pont du ::before dépasse
+        overflow: visible;
+        border: var(--tooltip-border-width) solid var(--border-color);
+        border-radius: var(--tooltip-border-radius);
+        box-shadow: var(--box-shadow-lg);
+        // Le même texte partout, même placé dans un titre en gras
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        line-height: var(--line-height-sm);
+        // Une adresse ou un mot long passe à la ligne au lieu de dépasser
+        overflow-wrap: anywhere;
+
+        // Couvre l'écart avec le bouton : la souris passe du bouton au tooltip sans le fermer (WCAG 1.4.13)
+        &::before {
+            content: "";
+            position: absolute;
+            inset-block: calc(-0.25rem - var(--tooltip-border-width));
+            inset-inline: 0;
+        }
+    }
+
+    // Par défaut, sans couleur : le fond et le texte de la page, cadre gris, comme le dropdown
+    .tooltip {
+        background-color: var(--color-background);
+    }
+
+    // Solid : fond plein ; avec theme-inverse, le tooltip sombre en thème clair
+    .tooltip-solid {
+        border-color: var(--tooltip-theme-color);
+        background-color: var(--tooltip-theme-color);
+        color: var(--tooltip-theme-contrast);
+    }
+
+    // Subtle : fond léger, cadre de la même couleur ; un message court, en emphasis comme le toast
+    .tooltip-subtle {
+        border-color: var(--tooltip-theme-subtle);
+        background-color: var(--tooltip-theme-subtle);
+        color: var(--tooltip-theme-emphasis);
+    }
+
+}

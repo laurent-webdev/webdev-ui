@@ -2,3 +2,4 @@
 import './components/dialog';
 import './components/tab';
 import './components/toast';
+import './components/tooltip';

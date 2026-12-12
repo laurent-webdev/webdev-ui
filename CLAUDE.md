@@ -101,7 +101,7 @@ Pas de préfixe. Tout en minuscules, mots séparés par `-`. **Lisible avant tou
 - **Focus** : `:focus-visible`, `outline` de la couleur emphasis du thème (ou `currentColor`), `--focus-outline-width` / `-offset`. Pas de halo.
 - **Désactivé** : attribut natif `disabled`, `opacity: var(--disabled-opacity)`, `pointer-events: none`, pas de `cursor: not-allowed`.
 - **Transitions** : aucune au survol ni au clic (la couleur change d'un coup : la réponse est immédiate, une transition la retarde) ; seul ce qui s'ouvre ou se déplace s'anime, avec sa propre durée (`--accordion-transition-duration`, `--form-switch-transition-duration`). Le reset coupe tout sous `prefers-reduced-motion: reduce`.
-- **Ombre** : seulement le dialogue, le drawer (en `<dialog>` comme dans la page), le dropdown et le toast ; les autres n'en ont pas. `box-shadow-*` en ajoute, `box-shadow-none` la retire. Décidé : les garder, ne pas reproposer de les retirer.
+- **Ombre** : seulement le dialogue, le drawer (en `<dialog>` comme dans la page), le dropdown, le toast et le tooltip (les couches posées sur la page) ; les autres n'en ont pas. `box-shadow-*` en ajoute, `box-shadow-none` la retire. Décidé : les garder, ne pas reproposer de les retirer.
 - **Choix de chaque composant** (HTML attendu, tailles, limites) : `.claude/rules/components.md`.
 
 ## Utilitaires
@@ -172,7 +172,7 @@ Architecture ITCSS, modules Sass (`@use` / `@forward`, jamais `@import`).
 
 ## Ordre de travail
 
-- Faits : `accordion`, `alert`, `badge`, `button`, `btn-close`, `card`, `dialog`, `drawer`, `dropdown`, `fieldset`, `link`, `list`, `navbar`, `pagination`, `spinner`, `tab`, `table`, `toast`.
+- Faits : `accordion`, `alert`, `badge`, `button`, `btn-close`, `card`, `dialog`, `drawer`, `dropdown`, `fieldset`, `link`, `list`, `navbar`, `pagination`, `spinner`, `tab`, `table`, `toast`, `tooltip`.
 - En refonte : `form` ; plus tard : `.section` (`--section-padding-block` fluide), `visually-hidden-focusable`.
 - Remplacés : `collapse` (= `accordion`), `outline` (= `border border-*`).
 

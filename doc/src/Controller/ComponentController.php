@@ -122,4 +122,10 @@ final class ComponentController extends AbstractController
     {
         return $this->render('components/toast.html.twig');
     }
+
+    #[Route('/tooltip', name: 'app_tooltip')]
+    public function tooltip(): Response
+    {
+        return $this->render('components/tooltip.html.twig');
+    }
 }

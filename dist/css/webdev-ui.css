@@ -4513,6 +4513,105 @@
     }
   }
 }
+@layer components {
+  :root {
+    --tooltip-padding-block: 0.25rem;
+    --tooltip-padding-inline: 0.5rem;
+    --tooltip-max-width: 15rem;
+    --tooltip-border-radius: var(--border-radius-md);
+    --tooltip-border-width: var(--border-width);
+  }
+  .theme-primary {
+    --tooltip-theme-color: var(--color-primary);
+    --tooltip-theme-contrast: var(--color-primary-contrast);
+    --tooltip-theme-subtle: var(--color-primary-subtle);
+    --tooltip-theme-emphasis: var(--color-primary-emphasis);
+  }
+  .theme-secondary {
+    --tooltip-theme-color: var(--color-secondary);
+    --tooltip-theme-contrast: var(--color-secondary-contrast);
+    --tooltip-theme-subtle: var(--color-secondary-subtle);
+    --tooltip-theme-emphasis: var(--color-secondary-emphasis);
+  }
+  .theme-accent {
+    --tooltip-theme-color: var(--color-accent);
+    --tooltip-theme-contrast: var(--color-accent-contrast);
+    --tooltip-theme-subtle: var(--color-accent-subtle);
+    --tooltip-theme-emphasis: var(--color-accent-emphasis);
+  }
+  .theme-success {
+    --tooltip-theme-color: var(--color-success);
+    --tooltip-theme-contrast: var(--color-success-contrast);
+    --tooltip-theme-subtle: var(--color-success-subtle);
+    --tooltip-theme-emphasis: var(--color-success-emphasis);
+  }
+  .theme-danger {
+    --tooltip-theme-color: var(--color-danger);
+    --tooltip-theme-contrast: var(--color-danger-contrast);
+    --tooltip-theme-subtle: var(--color-danger-subtle);
+    --tooltip-theme-emphasis: var(--color-danger-emphasis);
+  }
+  .theme-warning {
+    --tooltip-theme-color: var(--color-warning);
+    --tooltip-theme-contrast: var(--color-warning-contrast);
+    --tooltip-theme-subtle: var(--color-warning-subtle);
+    --tooltip-theme-emphasis: var(--color-warning-emphasis);
+  }
+  .theme-info {
+    --tooltip-theme-color: var(--color-info);
+    --tooltip-theme-contrast: var(--color-info-contrast);
+    --tooltip-theme-subtle: var(--color-info-subtle);
+    --tooltip-theme-emphasis: var(--color-info-emphasis);
+  }
+  .theme-neutral {
+    --tooltip-theme-color: var(--color-neutral);
+    --tooltip-theme-contrast: var(--color-neutral-contrast);
+    --tooltip-theme-subtle: var(--color-neutral-subtle);
+    --tooltip-theme-emphasis: var(--color-neutral-emphasis);
+  }
+  .theme-inverse {
+    --tooltip-theme-color: var(--color-inverse);
+    --tooltip-theme-contrast: var(--color-inverse-contrast);
+    --tooltip-theme-subtle: var(--color-inverse-subtle);
+    --tooltip-theme-emphasis: var(--color-inverse-emphasis);
+  }
+  .tooltip, .tooltip-solid, .tooltip-subtle {
+    position: fixed;
+    position-area: block-start;
+    position-try-fallbacks: flip-block, block-start span-inline-end, block-start span-inline-start, block-end span-inline-end, block-end span-inline-start;
+    margin-block: 0.25rem;
+    max-width: var(--tooltip-max-width);
+    padding-block: var(--tooltip-padding-block);
+    padding-inline: var(--tooltip-padding-inline);
+    overflow: visible;
+    border: var(--tooltip-border-width) solid var(--border-color);
+    border-radius: var(--tooltip-border-radius);
+    box-shadow: var(--box-shadow-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-sm);
+    overflow-wrap: anywhere;
+  }
+  .tooltip::before, .tooltip-solid::before, .tooltip-subtle::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(-0.25rem - var(--tooltip-border-width));
+    inset-inline: 0;
+  }
+  .tooltip {
+    background-color: var(--color-background);
+  }
+  .tooltip-solid {
+    border-color: var(--tooltip-theme-color);
+    background-color: var(--tooltip-theme-color);
+    color: var(--tooltip-theme-contrast);
+  }
+  .tooltip-subtle {
+    border-color: var(--tooltip-theme-subtle);
+    background-color: var(--tooltip-theme-subtle);
+    color: var(--tooltip-theme-emphasis);
+  }
+}
 @layer utilities {
   :root {
     --animation-fade-in-duration: 0.3s;

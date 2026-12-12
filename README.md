@@ -6,7 +6,7 @@ Un framework CSS/JS ultra léger : le HTML natif, des variables CSS pour tout pe
 
 ## Principes
 
-- **Le HTML natif d'abord** : `<dialog>`, `<details>`, `popover`, `command`, `:has()`… Le JS ne sert qu'aux onglets, aux toasts et à la fermeture animée des dialogues et des drawers.
+- **Le HTML natif d'abord** : `<dialog>`, `<details>`, `popover`, `command`, `:has()`… Le JS ne sert qu'aux onglets, aux toasts, aux tooltips et à la fermeture animée des dialogues et des drawers.
 - **Tout se personnalise par des variables CSS**, sans recompiler : on change une variable, tout ce qui la lit suit. Seule exception, les breakpoints (`var()` ne marche pas dans une media query).
 - **Des couleurs en oklch**, dont les dérivées (survol, fond léger, texte lisible) sont calculées par le navigateur. Clair ou sombre selon le système, ou forcé par `data-theme` sur `<html>`.
 - **Aucun point perdu** : chaque page de la doc est à 100 dans les 4 catégories Lighthouse (performance, accessibilité, bonnes pratiques, SEO), sans erreur au validateur W3C. Les contrastes sont vérifiés dans les deux thèmes, au repos, au survol et au clic, et tout marche au clavier, à 320px et en zoom 200 %.

@@ -158,3 +158,69 @@ var Toast = class _Toast {
   }
 };
 Toast.start();
+
+// src/ts/components/tooltip.ts
+var Tooltip = class _Tooltip {
+  // Écouteurs délégués sur document : marche pour les tooltips ajoutés plus tard, sans les surveiller
+  static start() {
+    document.addEventListener("pointerover", _Tooltip.onPointerOver);
+    document.addEventListener("pointerout", _Tooltip.onPointerOut);
+    document.addEventListener("focusin", _Tooltip.onFocusIn);
+    document.addEventListener("focusout", _Tooltip.onFocusOut);
+    document.addEventListener("keydown", _Tooltip.onKeyDown);
+  }
+  // Le bouton le plus proche qui nomme ou décrit quelque chose
+  static findTrigger(element) {
+    return element instanceof Element ? element.closest("[aria-describedby], [aria-labelledby]") : null;
+  }
+  // Son tooltip : l'élément data-tooltip parmi les id de son aria-describedby et de son aria-labelledby
+  static findTooltip(trigger) {
+    const ids = `${trigger.getAttribute("aria-describedby") ?? ""} ${trigger.getAttribute("aria-labelledby") ?? ""}`.split(" ");
+    for (const id of ids) {
+      const tooltip = id ? document.getElementById(id) : null;
+      if (tooltip?.hasAttribute("data-tooltip")) return tooltip;
+    }
+    return null;
+  }
+  // Le tooltip ouvert : un seul à la fois
+  static findOpen() {
+    return document.querySelector("[data-tooltip]:popover-open");
+  }
+  // Vrai si l'élément est dans le tooltip ou dans son bouton
+  static isPartOf(element, tooltip) {
+    if (element instanceof Node && tooltip.contains(element)) return true;
+    const trigger = _Tooltip.findTrigger(element);
+    return trigger !== null && _Tooltip.findTooltip(trigger) === tooltip;
+  }
+  static show(trigger) {
+    const tooltip = trigger && _Tooltip.findTooltip(trigger);
+    if (!trigger || !tooltip || tooltip.matches(":popover-open")) return;
+    _Tooltip.findOpen()?.hidePopover();
+    tooltip.showPopover({ source: trigger });
+  }
+  // Pas au doigt : le tooltip s'ouvrirait au toucher et se fermerait aussitôt le doigt levé
+  static onPointerOver(event) {
+    if (event.pointerType !== "touch") _Tooltip.show(_Tooltip.findTrigger(event.target));
+  }
+  // Le pointeur quitte le bouton ou le tooltip : fermé, sauf s'il passe de l'un à l'autre
+  static onPointerOut(event) {
+    const tooltip = _Tooltip.findOpen();
+    if (tooltip && _Tooltip.isPartOf(event.target, tooltip) && !_Tooltip.isPartOf(event.relatedTarget, tooltip)) tooltip.hidePopover();
+  }
+  // Au clavier seulement : un clic donne aussi le focus, mais le survol a déjà ouvert le tooltip
+  static onFocusIn(event) {
+    if (event.target instanceof Element && event.target.matches(":focus-visible")) _Tooltip.show(_Tooltip.findTrigger(event.target));
+  }
+  static onFocusOut(event) {
+    const tooltip = _Tooltip.findOpen();
+    if (tooltip && _Tooltip.isPartOf(event.target, tooltip) && !_Tooltip.isPartOf(event.relatedTarget, tooltip)) tooltip.hidePopover();
+  }
+  // Échap ferme d'abord le tooltip, sans fermer le dialogue ou le dropdown qui le contient
+  static onKeyDown(event) {
+    const tooltip = _Tooltip.findOpen();
+    if (event.key !== "Escape" || !tooltip) return;
+    event.preventDefault();
+    tooltip.hidePopover();
+  }
+};
+Tooltip.start();

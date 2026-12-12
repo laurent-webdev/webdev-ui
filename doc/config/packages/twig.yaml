@@ -35,6 +35,7 @@ twig:
                   - [app_tab, Tab, components/tab.html.twig]
                   - [app_table, Table, components/table.html.twig]
                   - [app_toast, Toast, components/toast.html.twig]
+                  - [app_tooltip, Tooltip, components/tooltip.html.twig]
             - id: layout
               label: Mise en page
               links:

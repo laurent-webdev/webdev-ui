@@ -1,6 +1,6 @@
 ---
 name: webdev-ui
-description: Écrire du HTML (pages, templates Twig, Blade, JSX, Vue…) avec le framework CSS/JS webdev-ui — les bonnes classes (btn-solid theme-primary, card, dialog, grid md:col-6, utilitaires au nom complet comme justify-content-space-between), le HTML natif et accessible attendu (dialog, details, popover, ARIA), la personnalisation par variables CSS, l'installation dans un nouveau projet. À utiliser dès qu'un projet charge webdev-ui.css ou webdev-ui.min.css, qu'on parle de webdev-ui, ou qu'on demande une page, un formulaire, une mise en page, un composant (bouton, carte, dialogue, drawer, navbar, onglets, tableau, toast…) ou un thème dans un tel projet, même sans nommer le framework. Aussi pour relire ou corriger un template qui l'utilise, ou passer un template Bootstrap ou Tailwind à webdev-ui.
+description: Écrire du HTML (pages, templates Twig, Blade, JSX, Vue…) avec le framework CSS/JS webdev-ui — les bonnes classes (btn-solid theme-primary, card, dialog, grid md:col-6, utilitaires au nom complet comme justify-content-space-between), le HTML natif et accessible attendu (dialog, details, popover, ARIA), la personnalisation par variables CSS, l'installation dans un nouveau projet. À utiliser dès qu'un projet charge webdev-ui.css ou webdev-ui.min.css, qu'on parle de webdev-ui, ou qu'on demande une page, un formulaire, une mise en page, un composant (bouton, carte, dialogue, drawer, navbar, onglets, tableau, toast, tooltip…) ou un thème dans un tel projet, même sans nommer le framework. Aussi pour relire ou corriger un template qui l'utilise, ou passer un template Bootstrap ou Tailwind à webdev-ui.
 ---
 
 # webdev-ui
@@ -44,7 +44,7 @@ Copier `assets/webdev-ui.min.css` et `assets/webdev-ui.min.js` du skill dans les
 ```
 
 - Le CSS du site se charge **après** celui du framework : ses `:root { --… }` remplacent ainsi ceux du framework (hors layer, à spécificité égale, le dernier gagne). Composants et utilitaires sont dans des `@layer` : le CSS du site gagne toujours sur eux, sans `!important`.
-- Le JS ne sert qu'aux onglets (`data-tab`), aux toasts (`data-toast`), à la fermeture animée des dialogues et des drawers (`data-dialog`) et au clic à côté d'un dialogue dans Safari. Tout le reste marche sans.
+- Le JS ne sert qu'aux onglets (`data-tab`), aux toasts (`data-toast`), aux tooltips (`data-tooltip`), à la fermeture animée des dialogues et des drawers (`data-dialog`) et au clic à côté d'un dialogue dans Safari. Tout le reste marche sans.
 - **Thème** : clair ou sombre selon le système. `data-theme="light"` ou `"dark"` sur `<html>` le force. Le framework n'a pas de bouton de bascule : le site garde le choix (`localStorage`) et le pose dans le `<head>`, avant le CSS, pour éviter un flash :
 
   ```html
@@ -151,6 +151,7 @@ La couleur est dans le nom (pas de `.theme-*` pour les utilitaires) :
 | Pagination | `<nav aria-label>` + `<ul>` + `<li>` | `pagination` / `-subtle` / `-solid`, `pagination-item`, `pagination-group`, `-sm` / `-md` / `-lg` ; theme | `pagination.md` |
 | Tableau | `<div class="table-responsive" role="region" aria-labelledby tabindex="0">` + `<table>` + `<caption>` + `<th scope>` | `table`, `table-striped` / `-hover` / `-bordered` / `-borderless`, `table-sm` / `-md` / `-lg` ; theme sur `.table` | `table.md` |
 | Toast | conteneur vide `popover="manual" data-toast role="status"`, toasts ajoutés par le JS du site | `toast-container` (+ `-top`, `-start`), `toast` / `-solid` / `-subtle` / `-outline` ; theme | `toast.md` |
+| Tooltip | `<span class="tooltip" id role="tooltip" popover="manual" data-tooltip>` juste après le bouton, relié par `aria-describedby` (`aria-labelledby` sur un bouton à icône seule) ; texte seul, rien d'indispensable (pas de survol au doigt) | `tooltip`, `tooltip-solid`, `tooltip-subtle` ; theme (`theme-inverse` : le sombre classique) | `tooltip.md` |
 | Spinner | `<span>` dans un `role="status" aria-live="polite"`, toujours avec un texte | `spinner` ; couleur `color-*-emphasis`, taille `fs-*` | `spinner.md` |
 | Formulaire | champs natifs, libellé visible | `form-field`, `form-input` (+ `-sm` / `-md` / `-lg`), `form-checkbox`, `form-radio`, `form-range`, `form-switch` / `-solid` (+ tailles), `form-input-group` (+ `-text`), `form-sm` / `-md` / `-lg` ; theme | `form.md` |
 | Fieldset | `<fieldset>` + `<legend>` en premier | `fieldset` | `fieldset.md` |
@@ -234,6 +235,7 @@ Les pages faites avec le framework peuvent être à 100 dans Lighthouse et sans 
 | `modal` + `modal-dialog` + `modal-content` + `data-bs-toggle` | `<dialog class="dialog" data-dialog>` + `commandfor` / `command="show-modal"` |
 | `offcanvas` | `<dialog class="drawer-start">` (ou `-end`, `-top`, `-bottom`) |
 | `dropdown-menu` + `dropdown-toggle` | `<button popovertarget>` + `<div class="dropdown" popover>` |
+| `data-bs-toggle="tooltip" data-bs-title="…"` | le `<span class="tooltip" role="tooltip" popover="manual" data-tooltip>` écrit après le bouton + `aria-describedby` |
 | `nav nav-tabs` + `nav-link` | `tab` + `tab-item` avec les rôles ARIA et `data-tab` |
 | `navbar-nav`, `nav-link`, `navbar-toggler`, `navbar-expand-md` | `navbar-list`, `navbar-item`, `navbar-toggle`, `md:navbar-expand` |
 | `list-group` + `list-group-item(-action)` | `list` + `<li>`, `list-item` sur le lien |
@@ -261,5 +263,5 @@ Ne pas l'inventer, ni l'ajouter par une classe au nom du framework :
 - [ ] Sur un fond plein : seulement des `-solid` d'un autre thème, liens en `color-inherit`.
 - [ ] Préfixes d'écran seulement sur la mise en page ; mobile d'abord ; rien ne déborde à 320px (`flex-wrap-wrap`, `min-w-0`, `table-responsive`).
 - [ ] États en attributs (`disabled`, `aria-current`, `hidden`…), pas en classes.
-- [ ] Le HTML suit l'exemple de la page du composant (rôles, `aria-labelledby`, `data-dialog`, `data-tab`…), sans ARIA en double.
+- [ ] Le HTML suit l'exemple de la page du composant (rôles, `aria-labelledby`, `data-dialog`, `data-tab`, `data-tooltip`…), sans ARIA en double.
 - [ ] Le CSS ajouté par le site lit les variables du framework et n'utilise pas `!important`.
