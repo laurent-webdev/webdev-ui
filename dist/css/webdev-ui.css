@@ -4330,10 +4330,10 @@
     --table-border-width: 0px;
   }
   .table-striped > tbody > tr:nth-child(odd) {
-    background-color: color-mix(in srgb, var(--table-theme-subtle, var(--color-neutral-subtle)), var(--table-theme-color, var(--color-neutral)) var(--state-mix-soft));
+    background-color: color-mix(in srgb, var(--table-theme-subtle, transparent), var(--table-theme-color, var(--color-neutral)) var(--state-mix-soft));
   }
   .table-hover > tbody > tr:hover {
-    background-color: color-mix(in srgb, var(--table-theme-subtle, var(--color-neutral-subtle)), var(--table-theme-color, var(--color-neutral)) var(--state-mix-strong));
+    background-color: color-mix(in srgb, var(--table-theme-subtle, transparent), var(--table-theme-color, var(--color-neutral)) var(--state-mix-strong));
   }
   .table-sm {
     --table-cell-padding-block: 0.25rem;
