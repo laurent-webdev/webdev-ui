@@ -33,6 +33,7 @@ Une page par fichier, dans le dossier de sa section.
 
 - [Container](layouts/container.md) : Un bloc centré, avec une marge sur les côtés, qui s'arrête à une largeur maximum : `container`, ou `container-xs` à `-2xl` pour une largeur plus petite.
 - [Grille](layouts/grid.md) : 12 colonnes en CSS Grid : `grid` sur le parent, `col-1` à `col-12` sur les enfants ; sans classe, un enfant prend toute la largeur.
+- [Rangée](layouts/row.md) : 12 colonnes en flexbox : `row` sur le parent, `col`, `col-auto` ou `col-1` à `col-12` sur les enfants ; sans classe, un enfant prend toute la largeur.
 
 ## Utilitaires
 

@@ -45,7 +45,7 @@ Pas de préfixe. Tout en minuscules, mots séparés par `-`. **Lisible avant tou
 | État | attribut natif ou ARIA | `disabled`, `open`, `aria-current` (jamais `is-*`) |
 | Effet (plusieurs propriétés) | son nom usuel | `glass`, `visually-hidden`, `text-truncate` |
 
-- **Abréviations autorisées, et seulement elles** : `d` (display), `m` / `p` et leurs côtés (`mt`, `mx`…), `w` / `h`, `fs` / `fw` / `fst`, `bg` (background-color), `border` seul pour `border-width` et `border-color` (`border-2`, `border-primary`). Toute nouvelle abréviation s'ajoute ici.
+- **Abréviations autorisées, et seulement elles** : `d` (display), `m` / `p` et leurs côtés (`mt`, `mx`…), `w` / `h`, `fs` / `fw` / `fst`, `bg` (background-color), `border` seul pour `border-width` et `border-color` (`border-2`, `border-primary`), `g` / `gx` / `gy` (écarts de `.row`, comme Bootstrap). Toute nouvelle abréviation s'ajoute ici.
 - **La valeur CSS est dans le nom** : `start` / `end` (pas `flex-start`, pas `left` / `right`), `w-fit-content`, `opacity-25` (= 25 %), `w-33` (= `calc(100% / 3)`), `aspect-ratio-16x9` (`/` et `:` demanderaient un échappement).
 - **Couleur d'abord, puis la dérivée**, pour les classes comme pour les variables : `bg-primary-subtle`, `color-danger-emphasis`, `border-primary-emphasis`.
 - **Tailles** `xs`, `sm`, `md`, `lg`, `xl` ; **breakpoints** `xs` (360px), `sm`, `md`, `lg`, `xl`, `2xl`. Une classe sans préfixe vaut pour tous les écrans. Jamais `sm:` pour dire « petit ».
@@ -118,7 +118,8 @@ Pas de préfixe. Tout en minuscules, mots séparés par `-`. **Lisible avant tou
 ## Mise en page
 
 - **container** (`layout/_container.scss`) : fluide, une seule largeur max (`--container-max-width`, 96rem = 2xl), pas de paliers ; `.container-xs` à `-2xl` = largeur du breakpoint du même nom ; marges `--container-padding-inline: 1rem`.
-- **grid** (`layout/_grid.scss`) : `.grid` + `.col-1` à `-12`, CSS Grid `repeat(12, minmax(0, 1fr))`, `gap: var(--grid-gap)` (1rem), enfants sans classe sur toute la largeur, variantes en `@media` (pas `@container`). `.grid` et pas `.row`. L'espace se règle avec les utilitaires `gap-*`.
+- **grid** (`layout/_grid.scss`) : `.grid` + `.col-1` à `-12`, CSS Grid `repeat(12, minmax(0, 1fr))`, `gap: var(--grid-gap)` (1rem), enfants sans classe sur toute la largeur, variantes en `@media` (pas `@container`). L'espace se règle avec les utilitaires `gap-*`.
+- **row** (`layout/_row.scss`) : une mise en page à part, pour qui préfère les rangées de Bootstrap. `.row` en flexbox, `gap` natif sans marge négative ; `col` (partage la place), `col-auto`, `col-1` à `-12` en `calc()` qui compte l'écart, écrits sur `.row > …` (les `col-*` de la grille restent des `span`) ; `--row-column-gap` / `--row-row-gap` (1rem) dans le `:root`, réécrites par `g-*` / `gx-*` / `gy-*` (une rangée imbriquée en hérite : limite dite dans la doc). `gap-*` sur `.row` casserait les largeurs.
 - **Breakpoints** (`settings/_breakpoints.scss`, `$screen-*`, en rem) : xs 360, sm 576, md 768, lg 1024, xl 1280, 2xl 1536px. Règle : un breakpoint au début de chaque famille d'appareils, jamais au milieu. `2xl:` s'écrit `.\32 xl\:` dans le CSS.
 - **Typographie** : `--font-size-xs` à `-lg` fixes (12 à 18px), `-xl` à `-6xl` fluides (`clamp()`) ; titres h1 = 3xl … h6 = sm. **L'interligne suit la taille, pas la balise** : 1.5 pour le texte, −0.1 par taille au-dessus, 1.2 minimum ; `.fs-*` règle aussi l'interligne.
 

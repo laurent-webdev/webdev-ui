@@ -155,12 +155,13 @@ La couleur est dans le nom (pas de `.theme-*` pour les utilitaires) :
 | Formulaire | champs natifs, libellé visible | `form-field`, `form-input` (+ `-sm` / `-md` / `-lg`), `form-checkbox`, `form-radio`, `form-range`, `form-switch` / `-solid` (+ tailles), `form-input-group` (+ `-text`), `form-sm` / `-md` / `-lg` ; theme | `form.md` |
 | Fieldset | `<fieldset>` + `<legend>` en premier | `fieldset` | `fieldset.md` |
 
-Les pages sont dans `references/components/`. Mise en page : `references/layouts/container.md` et `grid.md`.
+Les pages sont dans `references/components/`. Mise en page : `references/layouts/container.md`, `grid.md` et `row.md`.
 
 ## Mise en page
 
 - **`container`** : centré, 96rem au plus, 1rem de marge ; `container-xs` … `-2xl` pour une largeur plus petite. Jamais un container dans un container. Une bande pleine largeur : le fond sur la `<section>`, le container dedans.
-- **`grid`** : 12 colonnes, `col-1` … `col-12` sur les **enfants directs** ; un enfant sans classe prend toute la largeur ; espace 1rem, changé par `gap-*`. Toujours empiler sur téléphone : `md:col-6 lg:col-3`, pas `col-3` seul. C'est `grid`, pas `row` ; pas de `col` automatique, de décalage ni d'ordre.
+- **`grid`** : 12 colonnes, `col-1` … `col-12` sur les **enfants directs** ; un enfant sans classe prend toute la largeur ; espace 1rem, changé par `gap-*`. Toujours empiler sur téléphone : `md:col-6 lg:col-3`, pas `col-3` seul. Pas de décalage ni d'ordre.
+- **`row`** (flexbox, comme Bootstrap, à part de `grid`) : `col-1` … `col-12` sur les enfants directs, plus `col` (partage la place) et `col-auto` (largeur du contenu) ; écarts 1rem changés par `g-*`, `gx-*`, `gy-*` (0 à 12, `md:g-4`), **jamais `gap-*`** (les largeurs ne suivraient pas). `justify-content-*` place les colonnes. Une rangée dans une rangée hérite des `g-*` de son parent.
 - **Flex** : `d-flex` d'abord, sinon les classes du flex ne font rien ; `gap-*` sur le parent plutôt que des marges sur chaque enfant ; `min-w-0` sur l'enfant qui contient un mot long ; `flex-wrap-wrap` pour qu'une rangée passe à la ligne à 320px.
 - Hauteur d'écran : `min-h-100svh` ; `h-100svh` seulement sur grand écran (`lg:h-100svh`), sinon le contenu manque de place sur un téléphone couché.
 
@@ -208,7 +209,7 @@ Les pages faites avec le framework peuvent être à 100 dans Lighthouse et sans 
 |---|---|
 | `btn btn-primary`, `btn btn-outline-primary` | `btn-solid theme-primary`, `btn-outline theme-primary` |
 | `btn btn-secondary` (bouton gris) | `btn` (sans couleur) |
-| `row`, `col-md-6`, `col`, `g-3` | `grid`, `md:col-6`, pas de `col` seul, `gap-3` |
+| `row`, `col-md-6`, `col`, `g-3` | `row`, `md:col-6`, `col`, `g-3` |
 | `d-md-none`, `hidden md:block` | `md:d-none`, `d-none md:d-block` |
 | `text-center`, `text-end`, `text-nowrap`, `text-uppercase` | `text-align-center`, `text-align-end`, `text-wrap-nowrap`, `text-transform-uppercase` |
 | `text-muted`, `text-secondary`, `text-gray-500` | `color-neutral-emphasis` |
@@ -248,7 +249,7 @@ Les pages faites avec le framework peuvent être à 100 dans Lighthouse et sans 
 
 Ne pas l'inventer, ni l'ajouter par une classe au nom du framework :
 
-- Pas de `row`, de `col` automatique, de `offset-*` ni d'`order-*` (l'ordre affiché doit suivre le HTML), pas de `container-fluid` (un bloc prend déjà toute la largeur), pas de `float-*`.
+- Pas d'`offset-*` ni d'`order-*` (l'ordre affiché doit suivre le HTML), pas de `container-fluid` (un bloc prend déjà toute la largeur), pas de `float-*`.
 - Pas de marges négatives, de `text-align-justify`, de `line-height-1`, de `cursor-not-allowed`, de `overflow-scroll`, de `d-table`, de largeurs en `vw`, de z-index nommés (`<dialog>` et `popover` passent au-dessus de tout).
 - Pas de tooltip, carrousel, barre de progression stylée (`<progress>` natif, coloré par `accent-color`), groupe de boutons, bouton à icône seule, lien désactivé, sous-menu, ni jeu d'icônes (SVG en `currentColor`, `aria-hidden="true"` si décoratif).
 - Un besoin rare : une classe du site, écrite avec les variables du framework.

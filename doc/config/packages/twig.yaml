@@ -40,6 +40,7 @@ twig:
               links:
                   - [app_container, Container, layouts/container.html.twig]
                   - [app_grid, Grille, layouts/grid.html.twig]
+                  - [app_row, Rangée, layouts/row.html.twig]
             - id: utility
               label: Utilitaires
               links:

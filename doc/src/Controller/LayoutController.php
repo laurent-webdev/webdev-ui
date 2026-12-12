@@ -20,4 +20,10 @@ final class LayoutController extends AbstractController
     {
         return $this->render('layouts/grid.html.twig');
     }
+
+    #[Route('/row', name: 'app_row')]
+    public function row(): Response
+    {
+        return $this->render('layouts/row.html.twig');
+    }
 }

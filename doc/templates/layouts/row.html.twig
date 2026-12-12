@@ -1,0 +1,166 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rangée{% endblock %}
+
+{% block body %}
+    <h1>Rangée</h1>
+    <p class="fs-lg color-neutral-emphasis mb-6">12 colonnes en flexbox : <code>row</code> sur le parent, <code>col</code>, <code>col-auto</code> ou <code>col-1</code> à <code>col-12</code> sur les enfants ; sans classe, un enfant prend toute la largeur.</p>
+
+    <h2 class="mt-10">Colonnes</h2>
+    <p class="mt-2"><code>col</code> partage la place qui reste, <code>col-auto</code> prend la largeur de son contenu.</p>
+    {% set code %}
+        <div class="row">
+            <p class="bg-primary-subtle p-2 col">col</p>
+            <p class="bg-primary-subtle p-2 col">col</p>
+            <p class="bg-primary-subtle p-2 col">col</p>
+        </div>
+        <div class="row mt-4">
+            <p class="bg-primary-subtle p-2 col-auto">col-auto</p>
+            <p class="bg-primary-subtle p-2 col">col</p>
+        </div>
+        <div class="row mt-4">
+            <p class="bg-primary-subtle p-2">sans classe : toute la largeur</p>
+            <p class="bg-primary-subtle p-2 col-4">col-4</p>
+            <p class="bg-primary-subtle p-2 col-8">col-8</p>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: ''}) }}
+
+    <h2 class="mt-10">Selon l'écran</h2>
+    <p class="mt-2">Deux par ligne sur téléphone, trois à partir de md ; avec <code>md:col</code>, empilées puis côte à côte à partir de md.</p>
+    {% set code %}
+        <div class="row">
+            <p class="bg-primary-subtle p-2 col-6 md:col-4">col-6 md:col-4</p>
+            <p class="bg-primary-subtle p-2 col-6 md:col-4">col-6 md:col-4</p>
+            <p class="bg-primary-subtle p-2 col-6 md:col-4">col-6 md:col-4</p>
+        </div>
+        <div class="row mt-4">
+            <p class="bg-primary-subtle p-2 md:col">md:col</p>
+            <p class="bg-primary-subtle p-2 md:col">md:col</p>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: ''}) }}
+
+    <h2 class="mt-10">Placer les colonnes</h2>
+    <p class="mt-2">Les utilitaires flex marchent sur la rangée : <code>justify-content-*</code>, <code>align-items-*</code>.</p>
+    {% set code %}
+        <div class="row justify-content-center">
+            <p class="bg-primary-subtle p-2 col-4">col-4</p>
+            <p class="bg-primary-subtle p-2 col-4">col-4</p>
+        </div>
+        <div class="row justify-content-space-between mt-4">
+            <p class="bg-primary-subtle p-2 col-3">col-3</p>
+            <p class="bg-primary-subtle p-2 col-3">col-3</p>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: ''}) }}
+
+    <h2 class="mt-10">Écarts</h2>
+    <p class="mt-2">1rem par défaut ; <code>g-*</code> change les deux, <code>gx-*</code> l'écart entre les colonnes, <code>gy-*</code> celui entre les lignes (0 à 12, aussi en <code>md:g-*</code>…).</p>
+    {% set code %}
+        <div class="row g-2">
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+        </div>
+        <div class="row gx-8 gy-2 mt-4">
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle p-2 col-6">col-6</p>
+        </div>
+        <div class="row g-0 mt-4">
+            <p class="bg-primary-subtle border p-2 col-6">col-6</p>
+            <p class="bg-primary-subtle border p-2 col-6">col-6</p>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: ''}) }}
+
+    <h2 class="mt-10">Un mot long</h2>
+    <p class="mt-2">La colonne garde sa largeur, le mot passe à la ligne.</p>
+    {% set code %}
+        <div class="row">
+            <p class="bg-primary-subtle p-2 col">Anticonstitutionnellementanticonstitutionnellement</p>
+            <p class="bg-primary-subtle p-2 col">col</p>
+            <p class="bg-primary-subtle p-2 col">col</p>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: ''}) }}
+
+    <h2 class="mt-10">Une rangée dans une rangée</h2>
+    {% set code %}
+        <div class="row">
+            <div class="bg-primary-subtle p-2 md:col-6">
+                <div class="row">
+                    <p class="border p-2 col-6">col-6</p>
+                    <p class="border p-2 col-6">col-6</p>
+                </div>
+            </div>
+            <p class="bg-primary-subtle p-2 md:col-6">md:col-6</p>
+        </div>
+    {% endset %}
+    {{ include('_example.html.twig', {code: code, class: ''}) }}
+
+    <h2 class="mt-10" id="variables">Variables</h2>
+    <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Variable</th>
+                    <th scope="col">Défaut</th>
+                    <th scope="col">Rôle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">--row-column-gap</th><td>1rem</td><td>espace entre les colonnes</td></tr>
+                <tr><th scope="row">--row-row-gap</th><td>1rem</td><td>espace entre les lignes</td></tr>
+            </tbody>
+        </table>
+    </div>
+    {% set code %}
+        /* Toutes les rangées */
+        :root { --row-column-gap: 1.5rem; --row-row-gap: 0px; }
+
+        /* Une rangée du site */
+        .row-produits { --row-column-gap: 2rem; }
+    {% endset %}
+    {{ include('_code.html.twig', {code: code, language: 'css'}) }}
+
+    <h2 class="mt-10">Accessibilité</h2>
+    <ul class="mt-2">
+        <li>L'ordre affiché suit celui du HTML : le lecteur d'écran et le clavier vont dans le même ordre (WCAG 1.3.2).</li>
+        <li>Sans classe, les colonnes s'empilent : à 320px et en zoom 200 %, rien ne déborde.</li>
+    </ul>
+
+    <h2 class="mt-10">À éviter</h2>
+    {% set code %}
+        <!-- Non : 12 colonnes sur téléphone, chacune trop étroite pour son texte -->
+        <div class="row"><p class="col-1">…</p> …</div>
+        <!-- Oui : empilées, côte à côte à partir de md -->
+        <div class="row"><p class="md:col-1">…</p> …</div>
+    {% endset %}
+    {{ include('_code.html.twig', {code: code}) }}
+    {% set code %}
+        <!-- Non : gap-* change l'écart, pas la largeur des colonnes : la deuxième passe à la ligne -->
+        <div class="row gap-6"><p class="col-6">…</p><p class="col-6">…</p></div>
+        <!-- Oui : g-* change les deux -->
+        <div class="row g-6"><p class="col-6">…</p><p class="col-6">…</p></div>
+    {% endset %}
+    {{ include('_code.html.twig', {code: code}) }}
+    {% set code %}
+        <!-- Non : la colonne n'est pas un enfant direct de la rangée -->
+        <div class="row"><div><p class="col-6">…</p></div></div>
+        <!-- Oui -->
+        <div class="row"><p class="col-6">…</p></div>
+    {% endset %}
+    {{ include('_code.html.twig', {code: code}) }}
+
+    <h2 class="mt-10">Limites</h2>
+    <ul class="mt-2">
+        <li>Les variantes suivent la largeur de l'écran, pas celle du parent : une rangée dans une colonne étroite garde les classes de l'écran.</li>
+        <li>Une rangée dans une rangée garde les <code>g-*</code> de celle qui la contient : donnez-lui les siens.</li>
+        <li><code>col</code>, <code>col-auto</code> et les largeurs de <code>col-1</code> à <code>col-12</code> ne marchent que dans une rangée ; ailleurs, <code>w-25</code>, <code>w-50</code>…</li>
+        <li>Pas de décalage ni d'ordre de colonne : l'ordre affiché ne suivrait plus le HTML.</li>
+    </ul>
+{% endblock %}

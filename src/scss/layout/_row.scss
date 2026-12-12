@@ -1,0 +1,57 @@
+@use '../settings/breakpoints';
+@use '../tools/mixins';
+
+// Colonnes et écarts de la rangée, sur .row > … pour ne pas toucher aux col-* de la grille ; $breakpoint est mis devant le nom de la classe (.md\:col-6), vide sans breakpoint
+@mixin row-classes($breakpoint: '') {
+    // col partage la place qui reste, col-auto prend la largeur de son contenu
+    .row > .#{$breakpoint}col { flex: 1 0 0; }
+    .row > .#{$breakpoint}col-auto { flex: 0 0 auto; width: auto; }
+
+    // $i douzièmes de la largeur, écart compris (col-6 + col-6 tiennent sur une ligne)
+    @for $i from 1 through 12 {
+        .row > .#{$breakpoint}col-#{$i} { flex: 0 0 auto; width: calc((100% + var(--row-column-gap)) * #{$i} / 12 - var(--row-column-gap)); }
+    }
+
+    // Écarts : les deux directions, puis une seule ; écrit en dernier, le plus précis gagne (class="g-4 gy-0")
+    @for $size from 0 through 12 {
+        .#{$breakpoint}g-#{$size} { --row-column-gap: var(--space-#{$size}); --row-row-gap: var(--space-#{$size}); }
+    }
+    @include mixins.space-classes('#{$breakpoint}gx', --row-column-gap);
+    @include mixins.space-classes('#{$breakpoint}gy', --row-row-gap);
+}
+
+@layer layout {
+
+    :root {
+        // Espace entre les colonnes, puis entre les lignes (g-*, gx-* et gy-* les changent)
+        --row-column-gap: 1rem;
+        --row-row-gap: 1rem;
+    }
+
+    // Les colonnes en flexbox passent à la ligne ; l'écart est un gap (pas de marge négative, rien ne dépasse du parent)
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--row-row-gap) var(--row-column-gap);
+    }
+
+    // Pleine largeur par défaut : sur téléphone, les colonnes s'empilent
+    .row > * {
+        width: 100%;
+        // col-auto ne dépasse pas de la rangée
+        max-width: 100%;
+        // Un mot long passe à la ligne au lieu d'élargir sa colonne
+        min-width: 0;
+    }
+
+    // Sans breakpoint, puis une fois par breakpoint, du plus petit au plus grand
+    @include row-classes;
+    @media (width >= breakpoints.$screen-xs) { @include row-classes('xs\\:'); }
+    @media (width >= breakpoints.$screen-sm) { @include row-classes('sm\\:'); }
+    @media (width >= breakpoints.$screen-md) { @include row-classes('md\\:'); }
+    @media (width >= breakpoints.$screen-lg) { @include row-classes('lg\\:'); }
+    @media (width >= breakpoints.$screen-xl) { @include row-classes('xl\\:'); }
+    // Une classe CSS ne peut pas commencer par un chiffre : le 2 de 2xl s'écrit échappé (\32 + espace)
+    @media (width >= breakpoints.$screen-2xl) { @include row-classes('\\32 xl\\:'); }
+
+}
