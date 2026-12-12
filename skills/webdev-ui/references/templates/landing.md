@@ -7,10 +7,10 @@ Ouvrir le modèle
 ## Ce qu'il utilise
 
 - [Navbar](../components/navbar.md) : dans un `container`, les liens dans un drawer avant md.
-- [Carte](../components/card.md) : `card-subtle` pour la fiche du café, `card-outline` pour la formule mise en avant ; dans une grille, les cartes ont la même hauteur.
-- [Couleurs](../utilities/colors.md) : la bande `bg-primary-subtle`, sur toute la largeur, le contenu dans un `container`.
-- [Accordéon](../components/accordion.md) : les questions, une seule ouverte à la fois (`name`).
-- [Formulaire](../components/form.md) : l'inscription à la lettre : `form-input-group`, le champ et le bouton collés.
+- [Card](../components/card.md) : `card-subtle` pour la fiche du café, `card-outline` pour la formule mise en avant ; dans une grille, les cartes ont la même hauteur.
+- [Colors](../utilities/colors.md) : la bande `bg-primary-subtle`, sur toute la largeur, le contenu dans un `container`.
+- [Accordion](../components/accordion.md) : les questions, une seule ouverte à la fois (`name`).
+- [Form](../components/form.md) : l'inscription à la lettre : `form-input-group`, le champ et le bouton collés.
 - [Container](../layouts/container.md) : `container-md` : les questions et la lettre moins larges que le reste.
 
 ## Le code

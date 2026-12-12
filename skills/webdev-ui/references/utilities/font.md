@@ -1,4 +1,4 @@
-# Typographie
+# Typography
 
 Tailles `fs-*`, interligne `line-height-*`, graisses `fw-*`, italique `fst-*` et `font-family-monospace`.
 

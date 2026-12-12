@@ -1,4 +1,4 @@
-# Visually-hidden
+# Visually hidden
 
 Un texte caché à l'écran mais lu par les lecteurs d'écran : `visually-hidden`.
 

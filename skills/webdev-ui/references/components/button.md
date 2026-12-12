@@ -1,4 +1,4 @@
-# Bouton
+# Button
 
 Une variante pour la forme, un `.theme-*` pour la couleur. `btn` seul : le bouton sans couleur.
 

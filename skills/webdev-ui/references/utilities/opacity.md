@@ -1,4 +1,4 @@
-# Opacité
+# Opacity
 
 L'opacité d'un élément et de ses enfants : `opacity-0`, `-25`, `-50`, `-75` et `-100`.
 

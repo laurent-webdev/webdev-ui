@@ -8,11 +8,11 @@ Ouvrir le modèle
 
 - [Navbar](../components/navbar.md) : `navbar-solid` : les liens dans la barre à partir de lg, dans un drawer avant.
 - [Drawer](../components/drawer.md) : les filtres, à droite, sur tous les écrans (`drawer-end`).
-- [Tableau](../components/table.md) : `table-hover`, `text-wrap-nowrap` : une ligne par adhérent, le tableau défile sur téléphone.
+- [Table](../components/table.md) : `table-hover`, `text-wrap-nowrap` : une ligne par adhérent, le tableau défile sur téléphone.
 - [Dropdown](../components/dropdown.md) : les actions de chaque ligne ; un popover n'est jamais coupé par le tableau qui défile.
 - [Pagination](../components/pagination.md) : `pagination-subtle`, le lien Précédent sans `href` sur la première page.
-- [Dialogue](../components/dialog.md) : le formulaire d'ajout ; le bouton du pied l'envoie par l'attribut `form`.
-- [Formulaire](../components/form.md) : cases, boutons radio, liste et switch dans les filtres.
+- [Dialog](../components/dialog.md) : le formulaire d'ajout ; le bouton du pied l'envoie par l'attribut `form`.
+- [Form](../components/form.md) : cases, boutons radio, liste et switch dans les filtres.
 
 ## Le code
 

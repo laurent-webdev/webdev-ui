@@ -1,4 +1,4 @@
-# Tableau
+# Table
 
 Un tableau de données natif : `table` sur le `<table>`, les autres balises sans classe. Des options qui se combinent, trois tailles, un `.theme-*` pour la couleur.
 

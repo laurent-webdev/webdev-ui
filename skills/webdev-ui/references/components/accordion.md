@@ -1,4 +1,4 @@
-# Accordéon
+# Accordion
 
 Des panneaux qui s'ouvrent et se ferment : des `<details>` natifs, sans JavaScript. Une variante pour la forme, un `.theme-*` pour la couleur.
 

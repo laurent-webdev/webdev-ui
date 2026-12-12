@@ -1,4 +1,4 @@
-# Verre
+# Glass
 
 `glass` : un fond translucide, clair ou foncé selon le thème, et ce qui est derrière flouté. Sur un composant sans couleur ou `-outline`, ou un bloc du site.
 

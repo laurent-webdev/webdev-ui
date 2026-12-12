@@ -1,4 +1,4 @@
-# Onglets
+# Tab
 
 Une rangée d'onglets qui affichent un panneau à la fois. Le HTML porte l'état de départ, le JavaScript du framework le change au clic et au clavier.
 

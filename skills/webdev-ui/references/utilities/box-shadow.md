@@ -1,4 +1,4 @@
-# Ombres
+# Shadows
 
 `box-shadow-none` et `box-shadow-xs` à `-xl`, de plus en plus hautes, d'une seule couleur.
 

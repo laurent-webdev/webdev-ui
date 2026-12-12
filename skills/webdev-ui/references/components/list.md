@@ -1,4 +1,4 @@
-# Liste
+# List
 
 Une liste encadrée, un trait entre les éléments : du texte, ou des liens et des boutons cliquables sur toute la ligne.
 

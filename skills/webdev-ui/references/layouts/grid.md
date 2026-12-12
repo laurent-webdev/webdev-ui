@@ -1,4 +1,4 @@
-# Grille
+# Grid
 
 12 colonnes en CSS Grid : `grid` sur le parent, `col-1` à `col-12` sur les enfants ; sans classe, un enfant prend toute la largeur.
 

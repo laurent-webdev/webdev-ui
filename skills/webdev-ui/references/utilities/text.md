@@ -1,4 +1,4 @@
-# Texte
+# Text
 
 Alignement, soulignement, casse, retour à la ligne et texte coupé : `text-align-*`, `text-decoration-*`, `text-transform-*`, `text-wrap-*`, `text-truncate` et `overflow-wrap-anywhere`.
 

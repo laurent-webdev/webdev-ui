@@ -7,10 +7,10 @@ Ouvrir le modèle
 ## Ce qu'il utilise
 
 - [Drawer](../components/drawer.md) : le menu de côté (`<nav class="drawer-start">`) et sa copie dans un `<dialog>` sur petit écran.
-- [Liste](../components/list.md) : les liens du menu, `list-borderless`, la page en cours en `aria-current`.
+- [List](../components/list.md) : les liens du menu, `list-borderless`, la page en cours en `aria-current`.
 - [Dropdown](../components/dropdown.md) : le menu du compte.
-- [Carte](../components/card.md), [tableau](../components/table.md), [badge](../components/badge.md) et [alerte](../components/alert.md) : le contenu.
-- [Grille](../layouts/grid.md) : les chiffres sur 2 colonnes puis 4 (xl), le tableau et les objectifs côte à côte sur grand écran.
+- [Card](../components/card.md), [Table](../components/table.md), [Badge](../components/badge.md) et [Alert](../components/alert.md) : le contenu.
+- [Grid](../layouts/grid.md) : les chiffres sur 2 colonnes puis 4 (xl), le tableau et les objectifs côte à côte sur grand écran.
 
 ## Le code
 

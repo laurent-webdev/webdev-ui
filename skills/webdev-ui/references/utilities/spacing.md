@@ -1,4 +1,4 @@
-# Espacements
+# Spacing
 
 Marges `m-*` et paddings `p-*` de 0 à 12, 0.25rem par cran (`--space-*`), en propriétés logiques.
 

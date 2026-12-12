@@ -1,4 +1,4 @@
-# Rangée
+# Row
 
 12 colonnes en flexbox : `row` sur le parent, `col`, `col-auto` ou `col-1` à `col-12` sur les enfants ; sans classe, un enfant prend toute la largeur.
 

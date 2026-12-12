@@ -1,4 +1,4 @@
-# Visibilité
+# Visibility
 
 `visibility-hidden` cache un élément en gardant sa place ; `visibility-visible` réaffiche un enfant d'un parent caché.
 

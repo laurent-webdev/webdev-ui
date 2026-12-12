@@ -1,4 +1,4 @@
-# Alerte
+# Alert
 
 Un message dans la page, sans JavaScript. Une variante pour la forme, un `.theme-*` pour la couleur.
 

@@ -1,4 +1,4 @@
-# Vertical-align
+# Vertical align
 
 L'alignement vertical d'un élément dans une ligne de texte ou dans une cellule de tableau : `vertical-align-*`.
 

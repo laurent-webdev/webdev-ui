@@ -7,12 +7,12 @@ Ouvrir le modèle
 ## Ce qu'il utilise
 
 - [Drawer](../components/drawer.md) : le menu de côté, toujours là sur grand écran, et sa copie dans un `<dialog>`.
-- [Onglets](../components/tab.md) : les trois vues ; sans JavaScript, seule la première se voit.
-- [Grille](../layouts/grid.md) : une colonne par étape : une, puis deux (md), puis quatre (xl).
-- [Carte](../components/card.md) : une carte par tâche, son titre est le lien.
+- [Tab](../components/tab.md) : les trois vues ; sans JavaScript, seule la première se voit.
+- [Grid](../layouts/grid.md) : une colonne par étape : une, puis deux (md), puis quatre (xl).
+- [Card](../components/card.md) : une carte par tâche, son titre est le lien.
 - [Badge](../components/badge.md) : la catégorie de chaque tâche et le nombre de tâches par étape.
-- [Bordures](../utilities/border.md) : le trait coloré sous le titre de chaque étape (`border-bottom border-2 border-info`) ; le titre dit l'étape, le trait l'accompagne.
-- [Dialogue](../components/dialog.md) : le formulaire de la nouvelle tâche.
+- [Border](../utilities/border.md) : le trait coloré sous le titre de chaque étape (`border-bottom border-2 border-info`) ; le titre dit l'étape, le trait l'accompagne.
+- [Dialog](../components/dialog.md) : le formulaire de la nouvelle tâche.
 
 ## Le code
 

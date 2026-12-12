@@ -1,4 +1,4 @@
-# Bordures
+# Border
 
 Les côtés (`border`, `border-x`, `border-top`…), l'épaisseur (`border-1` à `-5`), la couleur (`border-*`, `border-*-emphasis`) et les arrondis (`border-radius-*`).
 

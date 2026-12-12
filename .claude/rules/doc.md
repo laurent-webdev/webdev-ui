@@ -10,6 +10,7 @@ Le fonctionnement du site Symfony de `doc/`. Les règles communes du framework s
 ## Pages
 
 - Ajouter une page : sa ligne dans `doc_sections`, sa méthode, son template.
+- **Nom d'une page** (menu, `<title>`, `<h1>`) : le nom anglais que tout le monde connaît, celui de Bootstrap 6, au singulier comme la classe (`Table`, pas `Tables` ni `Tableau`) ; le nom de notre classe quand Bootstrap en a un autre (`Dropdown`, pas `Menu` ; `List`, pas `List group` ; `Row`, `Grid`). Les sections triées par ordre alphabétique, sauf Modèles ; titres des sections, Modèles et texte des pages en français.
 - **La doc n'a pas de thème** : en-tête, menu, nom du site, accueil sans `.theme-*` (neutral par défaut) ; les couleurs ne sont que dans les démos.
 - **Mise en page avec le framework seulement**, pas de CSS en plus (balise native sans classe s'il manque une classe).
 - **Chaque composant a sa page, et n'est terminé que quand elle existe** : HTML minimal, variables et comment les changer (défaut, taille, un élément), variantes, tailles, accessibilité, **exemples, contre-exemples et limites**. Les contre-exemples sont en code, jamais affichés (Lighthouse doit rester à 100).

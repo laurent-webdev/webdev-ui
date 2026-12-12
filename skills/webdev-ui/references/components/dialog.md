@@ -1,4 +1,4 @@
-# Dialogue
+# Dialog
 
 Un `<dialog>` natif, ouvert et fermé sans JavaScript par `command` et `commandfor`. Avec `data-dialog`, le JS du framework l'efface aussi à la fermeture.
 

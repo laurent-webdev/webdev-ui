@@ -1,4 +1,4 @@
-# Lien
+# Link
 
 `link` sur un `<a>` : souligné, de la couleur du texte autour ; un `.theme-*` pour la couleur. Sans la classe, un `<a>` garde le style du navigateur.
 

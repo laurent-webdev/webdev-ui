@@ -6,10 +6,10 @@ Ouvrir le modèle
 
 ## Ce qu'il utilise
 
-- [Onglets](../components/tab.md) : verticaux (`aria-orientation="vertical"`), à gauche des panneaux à partir de md.
-- [Formulaire](../components/form.md) : champs, liste, boutons radio, `form-input-group` et `form-switch-solid`.
-- [Carte](../components/card.md) : les adresses et le résumé de l'abonnement.
-- [Alerte](../components/alert.md) : `alert-outline` pour la suppression du compte, confirmée dans un dialogue.
+- [Tab](../components/tab.md) : les onglets verticaux (`aria-orientation="vertical"`), à gauche des panneaux à partir de md.
+- [Form](../components/form.md) : champs, liste, boutons radio, `form-input-group` et `form-switch-solid`.
+- [Card](../components/card.md) : les adresses et le résumé de l'abonnement.
+- [Alert](../components/alert.md) : `alert-outline` pour la suppression du compte, confirmée dans un dialogue.
 - [Toast](../components/toast.md) : après l'enregistrement : le conteneur dans la page, le toast ajouté par le JS du site (quelques lignes en bas de la page).
 - [Navbar](../components/navbar.md) : sans couleur, dans un `container` : alignée sur le contenu.
 

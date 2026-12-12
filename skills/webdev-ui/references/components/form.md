@@ -1,4 +1,4 @@
-# Formulaire
+# Form
 
 Les champs du navigateur, mis en forme : `form-input` sur `input`, `select` et `textarea` ; cases, boutons radio et range colorés par le thème ; un switch dessiné. Le navigateur vérifie les champs, sans JavaScript.
 

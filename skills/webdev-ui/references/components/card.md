@@ -1,4 +1,4 @@
-# Carte
+# Card
 
 Un bloc de contenu avec un en-tête, un corps et un pied, tous facultatifs sauf le corps. Une variante pour la forme, un `.theme-*` pour la couleur.
 

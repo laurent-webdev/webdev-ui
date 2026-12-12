@@ -6,10 +6,10 @@ Ouvrir le modèle
 
 ## Ce qu'il utilise
 
-- [Grille](../layouts/grid.md) : les deux moitiés (`lg:col-6`), sans écart (`gap-0`).
-- [Couleurs](../utilities/colors.md) : le fond plein et son texte : toujours la paire `bg-secondary color-secondary-contrast`.
+- [Grid](../layouts/grid.md) : les deux moitiés (`lg:col-6`), sans écart (`gap-0`).
+- [Colors](../utilities/colors.md) : le fond plein et son texte : toujours la paire `bg-secondary color-secondary-contrast`.
 - [Container](../layouts/container.md) : `container-xs` : le formulaire à 360px de large au plus.
-- [Formulaire](../components/form.md) : `autocomplete` sur chaque champ : le gestionnaire de mots de passe les remplit.
+- [Form](../components/form.md) : `autocomplete` sur chaque champ : le gestionnaire de mots de passe les remplit.
 
 ## Le code
 

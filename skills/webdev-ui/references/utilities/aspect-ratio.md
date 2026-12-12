@@ -1,4 +1,4 @@
-# Aspect-ratio
+# Aspect ratio
 
 Les proportions d'une boîte, la hauteur suit la largeur : `aspect-ratio-1x1`, `-4x3`, `-16x9`, `-21x9` et `-auto`.
 

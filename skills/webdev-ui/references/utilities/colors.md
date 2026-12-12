@@ -1,4 +1,4 @@
-# Couleurs
+# Colors
 
 Le fond par `bg-*` et `bg-*-subtle`, le texte à part : `color-*-contrast` sur un fond plein, `color-*-emphasis` pour un texte coloré, `color-*` pour une icône.
 

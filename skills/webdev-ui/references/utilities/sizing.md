@@ -1,4 +1,4 @@
-# Largeur et hauteur
+# Sizing
 
 Largeurs en pourcentage du parent (`w-25` à `w-100`, `w-auto`, `w-fit-content`), `min-w-0`, `h-100`, `h-100svh`, `min-h-0` et `min-h-100svh`.
 

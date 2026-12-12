@@ -1,4 +1,4 @@
-# Object-fit
+# Object fit
 
 Comment une image ou une vidéo remplit sa boîte : `object-fit-contain`, `-cover`, `-fill`, `-none` et `-scale-down`.
 

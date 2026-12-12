@@ -1,4 +1,4 @@
-# Curseur
+# Cursor
 
 Le pointeur de la souris au survol : `cursor-pointer`, `cursor-help`, `cursor-grab`…
 

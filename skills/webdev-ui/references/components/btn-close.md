@@ -1,4 +1,4 @@
-# Bouton de fermeture
+# Close button
 
 Un bouton carré avec une croix, pour fermer. Les mêmes variantes et couleurs que le bouton.
 
