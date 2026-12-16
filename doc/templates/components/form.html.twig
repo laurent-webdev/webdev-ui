@@ -363,7 +363,7 @@
                 <tr><th scope="row">--form-input-padding-inline</th><td>0.75rem</td><td>côtés d'un champ</td></tr>
                 <tr><th scope="row">--form-input-border-radius</th><td>--border-radius-md</td><td>coins d'un champ</td></tr>
                 <tr><th scope="row">--form-input-border-width</th><td>--border-width</td><td>épaisseur du cadre</td></tr>
-                <tr><th scope="row">--form-input-border-color</th><td>gris foncé</td><td>couleur du cadre au repos</td></tr>
+                <tr><th scope="row">--form-input-border-color</th><td>--border-color</td><td>couleur du cadre au repos</td></tr>
                 <tr><th scope="row">--form-switch-height</th><td>1.25rem</td><td>hauteur d'un switch (la largeur en vaut le double)</td></tr>
                 <tr><th scope="row">--form-switch-border-width</th><td>--border-width</td><td>cadre d'un switch</td></tr>
                 <tr><th scope="row">--form-switch-transition-duration</th><td>0.15s</td><td>glissement du curseur</td></tr>
@@ -399,7 +399,7 @@
         <li>Une erreur se dit en texte, relié par <code>aria-describedby</code>, et <code>aria-invalid="true"</code> sur le champ (WCAG 1.4.1).</li>
         <li>Le bouton d'envoi n'est jamais désactivé en attendant : le navigateur dit ce qui manque.</li>
         <li>Switch : <code>role="switch"</code>, annoncé « allumé » ou « éteint » ; l'état vient de <code>checked</code>. Il agit tout de suite ; une case est envoyée avec le formulaire.</li>
-        <li>En clair, le cadre gris des champs et les couleurs pleines sont sous 3:1 sur le fond de la page.</li>
+        <li>Le cadre gris des champs est sous 3:1 sur le fond de la page dans les deux thèmes, les couleurs pleines aussi en clair : pour plus de contraste, changer <code>--form-input-border-color</code>.</li>
     </ul>
 
     <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>

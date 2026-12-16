@@ -363,7 +363,7 @@ Le cadre des champs, le bouton du champ fichier, la case cochée, le range et le
 | --form-input-padding-inline | 0.75rem | côtés d'un champ |
 | --form-input-border-radius | --border-radius-md | coins d'un champ |
 | --form-input-border-width | --border-width | épaisseur du cadre |
-| --form-input-border-color | gris foncé | couleur du cadre au repos |
+| --form-input-border-color | --border-color | couleur du cadre au repos |
 | --form-switch-height | 1.25rem | hauteur d'un switch (la largeur en vaut le double) |
 | --form-switch-border-width | --border-width | cadre d'un switch |
 | --form-switch-transition-duration | 0.15s | glissement du curseur |
@@ -396,7 +396,7 @@ body { accent-color: var(--color-primary); }
 - Une erreur se dit en texte, relié par `aria-describedby`, et `aria-invalid="true"` sur le champ (WCAG 1.4.1).
 - Le bouton d'envoi n'est jamais désactivé en attendant : le navigateur dit ce qui manque.
 - Switch : `role="switch"`, annoncé « allumé » ou « éteint » ; l'état vient de `checked`. Il agit tout de suite ; une case est envoyée avec le formulaire.
-- En clair, le cadre gris des champs et les couleurs pleines sont sous 3:1 sur le fond de la page.
+- Le cadre gris des champs est sous 3:1 sur le fond de la page dans les deux thèmes, les couleurs pleines aussi en clair : pour plus de contraste, changer `--form-input-border-color`.
 
 ## À éviter
 

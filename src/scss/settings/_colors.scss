@@ -20,7 +20,7 @@ $colors: primary, secondary, accent, success, danger, warning, info, neutral, in
     // Couleur d'arrière-plan
     --color-background: light-dark(oklch(1 0 0), oklch(0.18 0.005 245));
     // Bordures : gris léger, décoratif
-    --border-color: light-dark(oklch(0.84 0.008 245), oklch(0.41 0.014 245));
+    --border-color: light-dark(oklch(0.9 0.006 245), oklch(0.33 0.012 245));
     // Ombres : noir transparent, plus opaque en sombre (le fond est déjà presque noir)
     --box-shadow-color: light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.5));
     // Derrière un dialogue modal : la page assombrie, plus en sombre

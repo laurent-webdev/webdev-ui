@@ -90,7 +90,7 @@
 
 :root {
   --color-background: light-dark(oklch(1 0 0), oklch(0.18 0.005 245));
-  --border-color: light-dark(oklch(0.84 0.008 245), oklch(0.41 0.014 245));
+  --border-color: light-dark(oklch(0.9 0.006 245), oklch(0.33 0.012 245));
   --box-shadow-color: light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.5));
   --backdrop-background-color: light-dark(oklch(0 0 0 / 0.5), oklch(0 0 0 / 0.65));
   --glass-background-color: oklch(from var(--color-background) l c h / 0.7);
