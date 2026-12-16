@@ -3,9 +3,12 @@
     class : la mise en page du rendu (une ligne qui passe à la ligne par défaut ; 'd-grid gap-4' pour des blocs)
     html : ce qui est rendu, quand il diffère du code montré (un bouton de démo qui ouvre l'exemple) :
     {% set demo %}…{% endset %} puis html: demo ; pas {% set html %} : include passe toute la page, html resterait pour les exemples suivants -#}
-<div class="card mt-2">
-    <div class="card-body {{ class ?? 'd-flex flex-wrap-wrap align-items-center gap-2' }}">
-        {{ html ?? code }}
+{#- Le rendu et son code dans un même cadre (.doc-example de doc.css) ; le rendu reste dans une .card : DocPages ne lit pas les démos -#}
+<div class="doc-example mt-2 box-shadow-sm">
+    <div class="card border-0">
+        <div class="card-body {{ class ?? 'd-flex flex-wrap-wrap align-items-center gap-2' }}">
+            {{ html ?? code }}
+        </div>
     </div>
+    {{ include('_code.html.twig', {code: code}) }}
 </div>
-{{ include('_code.html.twig', {code: code}) }}

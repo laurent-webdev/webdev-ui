@@ -46,15 +46,71 @@ body {
 }
 
 /* ---------- Fond de la doc (pas dans le framework) ----------
-   Une brume aqua (une encre profonde en sombre), une trame de points fins et deux halos d'aqua, fixes derrière les cartes en verre */
+   En clair, un ciel aqua très clair et quatre vagues fixes (.doc-waves) ; en sombre, une encre aqua, une trame de points fins et deux halos, fixes derrière les panneaux
+   light-dark() à transparent : les points et les halos ne se voient qu'en sombre */
 body {
-  background-color: light-dark(oklch(0.95 0.02 200), oklch(0.135 0.02 215));
+  background-color: light-dark(oklch(0.96 0.015 215), oklch(0.135 0.02 215));
   background-image:
-    radial-gradient(circle, light-dark(oklch(0.45 0.05 210 / 0.14), oklch(0.9 0.04 200 / 0.08)) 1px, transparent 1.5px),
-    radial-gradient(70rem 40rem at 100% 0%, light-dark(oklch(0.86 0.1 190 / 0.7), oklch(0.45 0.1 192 / 0.45)), transparent 70%),
-    radial-gradient(55rem 35rem at 0% 100%, light-dark(oklch(0.88 0.07 215 / 0.6), oklch(0.38 0.08 220 / 0.4)), transparent 70%);
+    radial-gradient(circle, light-dark(transparent, oklch(0.9 0.04 200 / 0.08)) 1px, transparent 1.5px),
+    radial-gradient(70rem 40rem at 100% 0%, light-dark(transparent, oklch(0.45 0.1 192 / 0.45)), transparent 70%),
+    radial-gradient(55rem 35rem at 0% 100%, light-dark(transparent, oklch(0.38 0.08 220 / 0.4)), transparent 70%);
   background-size: 1.25rem 1.25rem, auto, auto;
   background-attachment: fixed;
+}
+
+/* Les vagues (base.html.twig) : fixées derrière la page, sans effet sur la souris */
+.doc-waves {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Une vague : collée en bas, la forme de sa crête en mask-image ; dans les bleus de l'aqua (secondary), transparente en sombre */
+.doc-waves > div {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Du fond vers l'avant : plus bleue et plus haute, puis l'aqua, puis plus verte et plus basse ; assez claires pour le texte gris du pied de page */
+.doc-waves > :nth-child(1) {
+  height: 78%;
+  background-color: light-dark(oklch(from var(--color-secondary) 0.91 0.05 calc(h + 30)), transparent);
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 70C200 0 400 0 600 70S1000 140 1200 70V400H0Z'/></svg>");
+}
+
+.doc-waves > :nth-child(2) {
+  height: 56%;
+  background-color: light-dark(oklch(from var(--color-secondary) 0.88 0.08 h), transparent);
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 90C150 130 350 10 600 50S1050 50 1200 90V400H0Z'/></svg>");
+}
+
+.doc-waves > :nth-child(3) {
+  height: 34%;
+  background-color: light-dark(oklch(from var(--color-secondary) 0.86 0.09 calc(h - 20)), transparent);
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 100C250 140 350 0 600 30S950 60 1200 100V400H0Z'/></svg>");
+}
+
+/* En haut, le blanc de la page qui descend : la vague retournée (scale), collée en haut */
+.doc-waves > :nth-child(4) {
+  top: 0;
+  bottom: auto;
+  height: 20%;
+  scale: 1 -1;
+  background-color: light-dark(var(--color-background), transparent);
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 70C200 0 400 140 600 70S1000 140 1200 70V400H0Z'/></svg>");
+}
+
+/* Les panneaux de la doc (le menu, son drawer, le contenu) : un fond plein, la teinte qu'avait leur verre
+   (le fond de la page sur le fond de la doc : à 88 % en clair, presque blanc, à 70 % en sombre ; en oklab : en oklch, la teinte dérive) */
+.doc-panel {
+  background-color: light-dark(
+    color-mix(in oklab, var(--color-background) 88%, oklch(0.96 0.015 215)),
+    color-mix(in oklab, var(--color-background) 70%, oklch(0.135 0.02 215))
+  );
 }
 
 /* Boutons du pied de page : la même largeur pour les trois, quel que soit leur mot */
@@ -93,10 +149,25 @@ pre:has(> code[class*="language-"]) {
   padding: 1rem;
   overflow-x: auto;
   border-radius: var(--border-radius-md);
-  /* L'aqua du fond de la doc, un peu plus foncé que la page : le bloc se voit sur le verre blanc ; une encre aqua en sombre */
-  background-color: light-dark(oklch(0.945 0.025 200), oklch(0.15 0.03 215));
+  /* En clair, un gris légèrement bleuté (neutre, il paraissait rose à côté du lagon), juste plus foncé que le panneau presque blanc ; une encre aqua en sombre */
+  background-color: light-dark(oklch(0.965 0.012 220), oklch(0.15 0.03 215));
   color: light-dark(oklch(0.22 0.025 215), oklch(0.93 0.015 200));
   font-size: var(--font-size-sm);
+}
+
+/* Un exemple (_example.html.twig) : le rendu sur une scène à peine teintée, son code collé dessous, un cadre aqua ; il se détache du texte */
+.doc-example {
+  margin-block-end: 0.5rem;
+  border: var(--border-width) solid light-dark(oklch(0.85 0.04 215), oklch(0.32 0.04 215));
+  border-radius: var(--border-radius-md);
+  background-color: light-dark(oklch(0.985 0.008 215), oklch(0.2 0.02 215));
+}
+
+/* Son code : sans écart, un trait du cadre au-dessus, les coins du bas arrondis dans le cadre */
+.doc-example pre:has(> code[class*="language-"]) {
+  margin: 0;
+  border-block-start: var(--border-width) solid light-dark(oklch(0.85 0.04 215), oklch(0.32 0.04 215));
+  border-radius: 0 0 calc(var(--border-radius-md) - var(--border-width)) calc(var(--border-radius-md) - var(--border-width));
 }
 
 /* Bouton Copier d'un bloc de code (app.js) : sans cadre, le fond du bloc dans tous les états (le code qui passe dessous ne brouille pas l'icône) ;
@@ -106,7 +177,7 @@ pre:has(> code[class*="language-"]) {
   background-color: inherit;
 }
 
-/* Les mots du code : quatre couleurs de la palette, en emphasis (le texte coloré lisible) */
+/* Les mots du code : quatre couleurs de la palette ; en sombre, leur emphasis ; en clair, plus vives que l'emphasis (ternes sur le fond clair), toujours ≥ 4,5:1 */
 .token.comment,
 .token.prolog,
 .token.doctype,
@@ -124,20 +195,20 @@ pre:has(> code[class*="language-"]) {
 .token.selector,
 .token.entity,
 .token.deleted {
-  color: var(--color-primary-emphasis);
+  color: light-dark(oklch(from var(--color-primary) 0.52 0.2 h), var(--color-primary-emphasis));
 }
 
 .token.attr-name,
 .token.property,
 .token.class-name {
-  color: var(--color-secondary-emphasis);
+  color: light-dark(oklch(from var(--color-info) 0.5 0.2 h), var(--color-secondary-emphasis));
 }
 
 .token.attr-value,
 .token.string,
 .token.url,
 .token.inserted {
-  color: var(--color-info-emphasis);
+  color: light-dark(oklch(from var(--color-success) 0.5 0.12 h), var(--color-info-emphasis));
 }
 
 .token.keyword,
@@ -147,7 +218,7 @@ pre:has(> code[class*="language-"]) {
 .token.boolean,
 .token.number,
 .token.unit {
-  color: var(--color-accent-emphasis);
+  color: light-dark(oklch(from var(--color-accent) 0.5 0.22 h), var(--color-accent-emphasis));
 }
 
 /* Aperçu d'un modèle de page (templates/_preview.html.twig) : la page dans un iframe deux fois plus grand que la carte, réduit de moitié ;

@@ -48,7 +48,10 @@
     {# Grand écran : la page a la hauteur de l'écran, l'en-tête et le pied restent, le contenu défile dans le main ;
        petit écran et zoom : toute la page défile (l'en-tête et le pied ne prennent pas la place du contenu) #}
     <body class="d-flex flex-direction-column min-h-100svh lg:h-100svh" data-hx-target="#doc-content" data-hx-select="#doc-content" data-hx-swap="outerHTML show:window:top">
-        {# L'en-tête et le pied de page sont posés sur le fond de la doc (doc.css), sans carte ; le contenu est dans une carte en verre #}
+        {# Fond du thème clair (doc.css) : quatre vagues fixes ; hors de #doc-content, htmx ne les recharge pas #}
+        <div class="doc-waves"><div></div><div></div><div></div><div></div></div>
+
+        {# L'en-tête et le pied de page sont posés sur le fond de la doc (doc.css), sans carte ; le contenu est dans une carte au fond plein (.doc-panel de doc.css) #}
         <div class="container pt-3">
             <header>
                 {# flex-wrap-wrap : sur un écran étroit, la recherche et les boutons passent à la ligne au lieu de déborder ;
@@ -67,8 +70,8 @@
                         {# type="text" : role="combobox" n'est pas permis sur type="search" ; enterkeyhint : la touche Rechercher du clavier des téléphones ;
                            autocomplete="off" : seulement les pages, pas ce qui a déjà été tapé ; size="10" : une largeur de départ courte, le champ prend ensuite la place qui reste #}
                         <input class="form-input-sm" id="doc-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="doc-search-list" placeholder="Rechercher" size="10" enterkeyhint="search" autocomplete="off">
-                        {# La liste : un dropdown en verre sous le champ, de sa largeur (doc.css) ; chaque option est un lien, chargé par htmx ; tabindex="-1" : Tab quitte la recherche #}
-                        <div class="dropdown glass" id="doc-search-list" role="listbox" aria-label="Pages de la documentation" popover="manual" data-hx-boost="true">
+                        {# La liste : un dropdown sous le champ, de sa largeur (doc.css) ; chaque option est un lien, chargé par htmx ; tabindex="-1" : Tab quitte la recherche #}
+                        <div class="dropdown" id="doc-search-list" role="listbox" aria-label="Pages de la documentation" popover="manual" data-hx-boost="true">
                             {% for section in doc_sections %}
                                 {% for link in section.links %}
                                     <a class="dropdown-item" id="doc-search-{{ link[0] }}" href="{{ path(link[0]) }}" role="option" tabindex="-1">{{ link[1] }}</a>
@@ -105,7 +108,7 @@
             </header>
         </div>
 
-        <dialog class="drawer-start glass" id="doc-menu" data-dialog closedby="any" aria-labelledby="doc-menu-title">
+        <dialog class="drawer-start doc-panel" id="doc-menu" data-dialog closedby="any" aria-labelledby="doc-menu-title">
             <div class="drawer-header">
                 <p class="fs-lg fw-semibold" id="doc-menu-title">Menu</p>
                 <button class="btn-close" type="button" commandfor="doc-menu" command="close" aria-label="Fermer"></button>
@@ -117,8 +120,8 @@
             </div>
         </dialog>
 
-        {# Grand écran : le menu toujours là, fixé contre le bord gauche, en verre ; doc.css décale la page de sa place #}
-        <nav class="drawer-start position-fixed glass d-none lg:d-block" id="doc-menu-fixed" aria-label="Documentation" data-hx-boost="true">
+        {# Grand écran : le menu toujours là, fixé contre le bord gauche, au fond plein comme le contenu ; doc.css décale la page de sa place #}
+        <nav class="drawer-start position-fixed doc-panel d-none lg:d-block" id="doc-menu-fixed" aria-label="Documentation" data-hx-boost="true">
             <div class="drawer-header">
                 <a class="link fs-lg fw-bold text-decoration-none" href="{{ path('app_main') }}">webdev-ui</a>
             </div>
@@ -131,7 +134,7 @@
         {# Le main prend la place qui reste entre l'en-tête et le pied (lg:min-h-0 : il peut être plus petit que son contenu), son corps défile ;
            position-relative : les éléments en position absolue (visually-hidden) défilent dedans au lieu d'allonger la page #}
         <div class="container flex-grow-1 d-flex flex-direction-column lg:min-h-0 py-3" id="doc-content" data-hx-history-elt>
-            <main class="card glass box-shadow-xl flex-grow-1 lg:min-h-0">
+            <main class="card doc-panel box-shadow-xl flex-grow-1 lg:min-h-0">
                 <div class="card-body position-relative overflow-y-auto p-4 md:p-10">
                     {% block body %}{% endblock %}
 
@@ -149,7 +152,7 @@
                 </div>
             </main>
 
-            {# Hors de la carte : un élément fixé d'une démo (position-fixed) ; dans la carte, backdrop-filter le placerait par rapport à elle #}
+            {# Hors de la carte : un élément fixé d'une démo (position-fixed) ; une carte en verre (backdrop-filter) le placerait par rapport à elle #}
             {% block fixed %}{% endblock %}
         </div>
 
