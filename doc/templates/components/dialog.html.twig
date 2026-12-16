@@ -3,10 +3,10 @@
 {% block title %}Dialog{% endblock %}
 
 {% block body %}
-    <h1>Dialog</h1>
+    <h1 class="color-secondary-emphasis">Dialog</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un <code>&lt;dialog&gt;</code> natif, ouvert et fermé sans JavaScript par <code>command</code> et <code>commandfor</code>. Avec <code>data-dialog</code>, le JS du framework l'efface aussi à la fermeture.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2">Échap ou un bouton le ferment ; le focus revient sur le bouton d'ouverture.</p>
     {% set code %}
         <button class="btn-solid theme-primary" type="button" commandfor="dialog-compte" command="show-modal">Mon compte</button>
@@ -26,7 +26,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="closedby">Fermer en cliquant à côté</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="closedby">Fermer en cliquant à côté</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="closedby" tabindex="0">
         <table class="table">
             <thead>
@@ -58,7 +58,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Fermer seulement par un bouton</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Fermer seulement par un bouton</h2>
     <p class="mt-2"><code>closedby="none"</code> : pour un choix obligatoire, un bouton par réponse et pas de croix.</p>
     {% set code %}
         <button class="btn" type="button" commandfor="dialog-modifications" command="show-modal">Quitter</button>
@@ -77,7 +77,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     <p class="mt-2">Sur <code>dialog-solid</code> : un <code>btn-solid</code> d'un autre thème, la croix <code>btn-close-solid</code> du même thème.</p>
     {% set code %}
         <button class="btn" type="button" commandfor="dialog-solid" command="show-modal">dialog-solid</button>
@@ -121,7 +121,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2">La largeur du breakpoint du même nom : 360, 576, 768 (le défaut), 1024 et 1280px.</p>
     {% set code %}
         <button class="btn" type="button" commandfor="dialog-xs" command="show-modal">dialog-xs</button>
@@ -163,7 +163,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">La croix à gauche</h2>
+    <h2 class="mt-10 color-secondary-emphasis">La croix à gauche</h2>
     <p class="mt-2">La croix se place selon son ordre dans le HTML.</p>
     {% set code %}
         <button class="btn" type="button" commandfor="dialog-croix" command="show-modal">Croix à gauche</button>
@@ -179,7 +179,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Une confirmation</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une confirmation</h2>
     <p class="mt-2"><code>role="alertdialog"</code> ; <code>autofocus</code> sur le choix sans risque ; le JS du site lit le <code>value</code> du bouton dans <code>returnValue</code>.</p>
     {% set code %}
         <button class="btn-solid theme-danger" type="button" commandfor="dialog-supprimer" command="show-modal">Supprimer le fichier</button>
@@ -198,7 +198,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Un contenu long</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un contenu long</h2>
     <p class="mt-2">Le dialogue ne dépasse pas de l'écran : tout le dialogue défile, en-tête compris.</p>
     {% set code %}
         <button class="btn" type="button" commandfor="dialog-conditions" command="show-modal">Conditions d'utilisation</button>
@@ -235,7 +235,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -270,7 +270,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10" id="javascript">JavaScript</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="javascript">JavaScript</h2>
     <p class="mt-2">Rien à écrire : <code>dist/js/webdev-ui.js</code> anime la fermeture de tous les <code>&lt;dialog data-dialog&gt;</code> et, dans Safari, ferme au clic à côté les dialogues modaux en <code>closedby="any"</code>. Les événements sont ceux du navigateur.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="javascript" tabindex="0">
         <table class="table">
@@ -298,7 +298,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'js'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Toujours <code>command="show-modal"</code> : la page est inactive, Échap ferme, le focus entre dans le dialogue puis revient.</li>
         <li><code>aria-labelledby</code> vers le titre ; au moins un bouton visible pour fermer.</li>
@@ -306,7 +306,7 @@
         <li><code>&lt;div class="dialog-header"&gt;</code> et non <code>&lt;header&gt;</code> : hors d'un <code>&lt;main&gt;</code>, il deviendrait l'en-tête de toute la page.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une variante sans .theme-* n'a pas de fond, la page se voit à travers -->
         <dialog class="dialog-solid">…</dialog>
@@ -331,7 +331,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>command</code> et <code>commandfor</code> sont récents (Baseline 2025) : ailleurs, le JS du site ouvre avec <code>showModal()</code>.</li>
         <li><code>closedby</code> n'est pas encore dans Safari : <code>dist/js/webdev-ui.js</code> y fait le clic à côté d'un dialogue modal en <code>closedby="any"</code> ; <code>closedby="none"</code> y reste ignoré, Échap ferme.</li>

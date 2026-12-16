@@ -3,10 +3,10 @@
 {% block title %}Variables{% endblock %}
 
 {% block body %}
-    <h1>Variables</h1>
+    <h1 class="color-secondary-emphasis">Variables</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Tout se règle par des variables CSS, sans rien recompiler, sauf les breakpoints. Les globales sont ici ; celles d'un composant sont sur sa page.</p>
 
-    <h2 class="mt-10">Changer une valeur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Changer une valeur</h2>
     <p class="mt-2">Dans <code>:root</code>, partout ; sur une classe du site, seulement dans ce bloc et ses enfants.</p>
     {% set code %}
         /* Tout le site */
@@ -25,7 +25,7 @@
         <li>Une longueur à zéro s'écrit <code>0px</code> : un <code>0</code> sans unité casse les <code>calc()</code> qui la lisent.</li>
     </ul>
 
-    <h2 class="mt-10" id="couleurs">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="couleurs">Couleurs</h2>
     <p class="mt-2"><code>settings/_colors.scss</code>, en oklch.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="couleurs" tabindex="0">
         <table class="table">
@@ -74,7 +74,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10" id="espacements">Espacements</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="espacements">Espacements</h2>
     <p class="mt-2"><code>settings/_spacing.scss</code> : l'échelle des marges, des paddings et des gaps.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="espacements" tabindex="0">
         <table class="table">
@@ -92,7 +92,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10" id="typographie">Typographie</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="typographie">Typographie</h2>
     <p class="mt-2"><code>settings/_typography.scss</code>.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="typographie" tabindex="0">
         <table class="table">
@@ -115,7 +115,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10" id="formes-et-etats">Formes et états</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="formes-et-etats">Formes et états</h2>
     <p class="mt-2"><code>settings/_variables.scss</code>.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="formes-et-etats" tabindex="0">
         <table class="table">
@@ -143,7 +143,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         /* Non : --btn-border-radius est calculé dans :root, il ne relit pas la valeur du bloc */
         .encadre { --border-radius-md: 0px; }
@@ -161,7 +161,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Les breakpoints sont des variables SCSS : <code>var()</code> ne marche pas dans une media query.</li>
         <li>Une variable qui en lit une autre est calculée dans <code>:root</code> : sur un bloc, changer la variable du composant, pas la globale.</li>

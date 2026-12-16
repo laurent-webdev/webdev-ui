@@ -3,10 +3,10 @@
 {% block title %}Tooltip{% endblock %}
 
 {% block body %}
-    <h1>Tooltip</h1>
+    <h1 class="color-secondary-emphasis">Tooltip</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un court texte qui s'affiche au survol ou au focus clavier d'un bouton ou d'un lien : un <code>popover</code> natif, ouvert et fermé par le JavaScript du framework. Échap le ferme.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2">Le tooltip suit son bouton dans le HTML ; <code>aria-describedby</code> sur le bouton, le même <code>id</code> sur le tooltip.</p>
     {% set code %}
         <button class="btn" type="button" aria-describedby="tooltip-enregistrer">Enregistrer</button>
@@ -14,7 +14,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Bouton à icône seule</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Bouton à icône seule</h2>
     <p class="mt-2">Le tooltip donne son nom au bouton : <code>aria-labelledby</code> à la place d'<code>aria-describedby</code>.</p>
     {% set code %}
         <button class="btn" type="button" aria-labelledby="tooltip-supprimer"><span aria-hidden="true">🗑️</span></button>
@@ -22,7 +22,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Dans un texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Dans un texte</h2>
     <p class="mt-2">Sur un lien : un <code>&lt;span&gt;</code> se place aussi dans un paragraphe.</p>
     {% set code %}
         <p>
@@ -33,7 +33,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Solid</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Solid</h2>
     <p class="mt-2"><code>tooltip-solid</code> et un <code>.theme-*</code> : un fond plein. Avec <code>theme-inverse</code>, le tooltip sombre en thème clair, clair en thème sombre.</p>
     {% set code %}
         <button class="btn" type="button" aria-describedby="tooltip-inverse">Copier le lien</button>
@@ -43,7 +43,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap gap-3'}) }}
 
-    <h2 class="mt-10">Subtle</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Subtle</h2>
     <p class="mt-2"><code>tooltip-subtle</code> et un <code>.theme-*</code> : un fond léger, le texte dans la couleur du thème.</p>
     {% set code %}
         <button class="btn" type="button" aria-describedby="tooltip-info">Brouillon</button>
@@ -53,7 +53,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap gap-3'}) }}
 
-    <h2 class="mt-10">En verre</h2>
+    <h2 class="mt-10 color-secondary-emphasis">En verre</h2>
     <p class="mt-2"><code>glass</code> sur un <code>tooltip</code> sans couleur : ce qui est derrière se voit, flouté.</p>
     {% set code %}
         <button class="btn" type="button" aria-describedby="tooltip-verre">Partager</button>
@@ -61,7 +61,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Au bord de l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Au bord de l'écran</h2>
     <p class="mt-2">Au-dessus du bouton, centré ; sans la place, dessous ; trop près d'un bord, aligné sur un côté du bouton.</p>
     {% set code %}
         <button class="btn" type="button" aria-describedby="tooltip-bord">Exporter</button>
@@ -69,7 +69,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex justify-content-end'}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -100,7 +100,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10" id="javascript">JavaScript</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="javascript">JavaScript</h2>
     <p class="mt-2">Rien à écrire : <code>dist/js/webdev-ui.js</code> ouvre le tooltip au survol (souris, stylet) et au focus clavier, et le ferme quand le pointeur ou le focus part, ou par Échap. Un seul ouvert à la fois. Pas d'événement à nous : celui du popover natif, <code>toggle</code>, sur le tooltip.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="javascript" tabindex="0">
         <table class="table">
@@ -121,7 +121,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le lecteur d'écran lit le tooltip après le nom du bouton (<code>aria-describedby</code>), ou comme son nom (<code>aria-labelledby</code>), même quand il est fermé.</li>
         <li>Ouvert au focus clavier ; Échap le ferme sans bouger le pointeur ni le focus ; la souris peut passer dessus sans qu'il se ferme (WCAG 1.4.13).</li>
@@ -129,7 +129,7 @@
         <li>Du texte seulement : rien à cliquer ni à atteindre au clavier dedans.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : solid ou subtle sans .theme-* n'a pas de couleur, le texte se perd sur la page -->
         <span class="tooltip-solid" id="tooltip" role="tooltip" popover="manual" data-tooltip>…</span>
@@ -175,7 +175,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Au doigt, pas de survol : le tooltip ne s'ouvre pas. Rien d'indispensable dans un tooltip : une consigne de champ va sous le champ.</li>
         <li>Sans JavaScript, il ne s'ouvre pas ; le lecteur d'écran le lit quand même.</li>
@@ -183,7 +183,7 @@
         <li>Pas de flèche : elle ne suivrait pas le tooltip quand il passe sous le bouton. Pas d'animation ni de délai.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les combinaisons</h2>
     <p class="mt-2">Affichés ici sans popover, pour comparer les couleurs.</p>
     <h3 class="fs-md mt-6">tooltip</h3>
     <div class="d-flex flex-wrap-wrap gap-3 mt-2">

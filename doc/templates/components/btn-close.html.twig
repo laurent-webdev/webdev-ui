@@ -3,16 +3,16 @@
 {% block title %}Close button{% endblock %}
 
 {% block body %}
-    <h1>Close button</h1>
+    <h1 class="color-secondary-emphasis">Close button</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un bouton carré avec une croix, pour fermer. Les mêmes variantes et couleurs que le bouton.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     {% set code %}
         <button class="btn-close" type="button" aria-label="Fermer"></button>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     {% set code %}
         <button class="btn-close-solid theme-danger" type="button" aria-label="Fermer"></button>
         <button class="btn-close-subtle theme-danger" type="button" aria-label="Fermer"></button>
@@ -20,7 +20,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     {% set code %}
         <button class="btn-close-solid theme-primary" type="button" aria-label="Fermer"></button>
         <button class="btn-close-solid theme-secondary" type="button" aria-label="Fermer"></button>
@@ -34,7 +34,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2">La hauteur du bouton de la même taille : 24, 31, 36 et 41px. Sans classe : xs.</p>
     {% set code %}
         <button class="btn-close btn-close-xs" type="button" aria-label="Fermer"></button>
@@ -44,13 +44,13 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Fermer un dialogue</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Fermer un dialogue</h2>
     {% set code %}
         <button class="btn-close" type="button" commandfor="dialog-compte" command="close" aria-label="Fermer"></button>
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -79,14 +79,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>La croix n'a pas de texte : <code>aria-label="Fermer"</code> donne son nom au bouton.</li>
         <li>24px au plus petit, la cible tactile minimale (WCAG 2.5.8).</li>
         <li>En contraste élevé (Windows), la croix prend la couleur des boutons du système.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une variante sans .theme-* n'a pas de couleur -->
         <button class="btn-close-subtle" type="button" aria-label="Fermer"></button>
@@ -115,14 +115,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Sur un fond léger de la même couleur, <code>btn-close-subtle</code> a le même fond : seule la croix se voit.</li>
         <li>Sur un fond plein, le contour de focus peut manquer de contraste, comme pour les boutons.</li>
         <li>Pas d'état désactivé.</li>
     </ul>
 
-    <h2 class="mt-10" id="combinaisons">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="combinaisons">Toutes les combinaisons</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="combinaisons" tabindex="0">
         <table class="table">
             <thead>

@@ -3,12 +3,12 @@
 {% block title %}Tableau de bord{% endblock %}
 
 {% block body %}
-    <h1>Tableau de bord</h1>
+    <h1 class="color-secondary-emphasis">Tableau de bord</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Le back-office d'une boutique : un menu de côté toujours là sur grand écran, dans un drawer sur petit écran, les chiffres du mois, les dernières commandes et les objectifs.</p>
 
     {{ include('templates/_preview.html.twig', {route: 'app_dashboard_page', name: 'Tableau de bord'}) }}
 
-    <h2 class="mt-10">Ce qu'il utilise</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Ce qu'il utilise</h2>
     <ul class="mt-2" data-hx-boost="true">
         <li><a class="link" href="{{ path('app_drawer') }}">Drawer</a> : le menu de côté (<code>&lt;nav class="drawer-start"&gt;</code>) et sa copie dans un <code>&lt;dialog&gt;</code> sur petit écran.</li>
         <li><a class="link" href="{{ path('app_list') }}">List</a> : les liens du menu, <code>list-borderless</code>, la page en cours en <code>aria-current</code>.</li>

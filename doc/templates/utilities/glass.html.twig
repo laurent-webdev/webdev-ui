@@ -3,12 +3,12 @@
 {% block title %}Glass{% endblock %}
 
 {% block body %}
-    <h1>Glass</h1>
+    <h1 class="color-secondary-emphasis">Glass</h1>
     <p class="fs-lg color-neutral-emphasis mb-6"><code>glass</code> : un fond translucide, clair ou foncé selon le thème, et ce qui est derrière flouté. Sur un composant sans couleur ou <code>-outline</code>, ou un bloc du site.</p>
 
     <div class="toast-container" role="status" aria-live="polite" aria-atomic="false" popover="manual" data-toast></div>
 
-    <h2 class="mt-10">Sur une image</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sur une image</h2>
     <p class="mt-2">Le fond de l'exemple est chargé exprès : une bande noire à gauche, une blanche à droite, le pire cas pour le texte.</p>
     {% set code %}
         <div class="grid gap-4">
@@ -43,7 +43,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: 'p-0 overflow-hidden'}) }}
 
-    <h2 class="mt-10">Une barre collée en haut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une barre collée en haut</h2>
     <p class="mt-2">En faisant défiler la page, le fond passe dessous ; <code>px-4</code> donne une marge au verre.</p>
     {% set code %}
         <nav class="navbar navbar-expand glass position-sticky top-0 px-4" aria-label="Exemple en verre">
@@ -65,7 +65,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: 'p-0 overflow-clip'}) }}
 
-    <h2 class="mt-10">Par-dessus la page</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par-dessus la page</h2>
     <p class="mt-2">Le dropdown, le dialogue, le drawer et le toast floutent ce qu'il y a derrière eux.</p>
     {% set code %}
         <button class="btn" type="button" popovertarget="glass-dropdown">Dropdown</button>
@@ -130,7 +130,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -155,7 +155,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>À 70 %, le texte de la page reste lisible devant du noir (en clair) ou du blanc (en sombre) ; sous 60 %, plus.</li>
         <li>Le texte coloré (emphasis, <code>btn-outline</code>, <code>btn-text</code>, un lien avec un thème) n'est pas garanti : sur le verre, le texte de la page et des boutons qui ont leur fond.</li>
@@ -163,7 +163,7 @@
         <li>Lighthouse ne calcule pas un contraste sur un fond translucide : à regarder à la main.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sur solid, le texte noir ou blanc est fait pour la couleur pleine, pas pour le verre -->
         <div class="card-solid theme-primary glass">…</div>
@@ -184,7 +184,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>backdrop-filter</code> fait de l'élément la référence des éléments fixés qu'il contient : le conteneur de toasts d'un dialogue en verre se met dans le coin du dialogue.</li>
         <li>Un verre dans un verre ne floute que le contenu du premier. Pas de verre coloré.</li>

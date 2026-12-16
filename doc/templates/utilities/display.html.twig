@@ -3,10 +3,10 @@
 {% block title %}Display{% endblock %}
 
 {% block body %}
-    <h1>Display</h1>
+    <h1 class="color-secondary-emphasis">Display</h1>
     <p class="fs-lg color-neutral-emphasis mb-6"><code>d-none</code>, <code>d-inline</code>, <code>d-inline-block</code>, <code>d-block</code>, <code>d-flex</code>, <code>d-inline-flex</code> et <code>d-grid</code>, avec un préfixe pour afficher ou cacher selon l'écran.</p>
 
-    <h2 class="mt-10">Selon l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Selon l'écran</h2>
     <p class="mt-2">Agrandir ou réduire la fenêtre autour de 768px (md).</p>
     {% set code %}
         <p class="bg-primary-subtle p-2 d-none md:d-block">Visible à partir de md</p>
@@ -14,7 +14,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Dans le texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Dans le texte</h2>
     <p class="mt-2"><code>d-inline-block</code> prend un padding en hauteur, <code>d-inline-flex</code> range ses enfants.</p>
     {% set code %}
         <p>Un <span class="bg-primary-subtle p-2 d-inline-block">bloc</span> dans le texte</p>
@@ -22,7 +22,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Boutons empilés</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Boutons empilés</h2>
     <p class="mt-2"><code>d-grid</code> : toute la largeur, sur téléphone par exemple.</p>
     {% set code %}
         <div class="d-grid gap-2">
@@ -32,13 +32,13 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li><code>d-none</code> cache aussi le contenu aux lecteurs d'écran ; pour eux seuls, <code>visually-hidden</code>.</li>
         <li>Un contenu caché sur téléphone doit se trouver autrement (le même menu dans un drawer, par exemple).</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : à partir de lg, la grille s'affiche en bloc, sans ses colonnes -->
         <div class="grid d-none lg:d-block">…</div>
@@ -54,7 +54,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Les préfixes suivent la largeur de l'écran, pas celle du parent.</li>
         <li>Pas de <code>d-table</code> ni de <code>d-contents</code> : une table s'écrit en <code>&lt;table&gt;</code>, et <code>display: contents</code> retire le rôle de certains éléments.</li>

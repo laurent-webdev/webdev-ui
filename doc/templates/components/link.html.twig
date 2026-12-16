@@ -3,23 +3,23 @@
 {% block title %}Link{% endblock %}
 
 {% block body %}
-    <h1>Link</h1>
+    <h1 class="color-secondary-emphasis">Link</h1>
     <p class="fs-lg color-neutral-emphasis mb-6"><code>link</code> sur un <code>&lt;a&gt;</code> : souligné, de la couleur du texte autour ; un <code>.theme-*</code> pour la couleur. Sans la classe, un <code>&lt;a&gt;</code> garde le style du navigateur.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     {% set code %}
         <p>Lire <a class="link" href="#">les conditions de vente</a> avant de commander.</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">La couleur du texte autour</h2>
+    <h2 class="mt-10 color-secondary-emphasis">La couleur du texte autour</h2>
     {% set code %}
         <p class="color-danger-emphasis">Un texte coloré : <a class="link" href="#">le lien</a> prend sa couleur.</p>
         <p class="bg-primary color-primary-contrast p-4">Sur un fond plein : <a class="link" href="#">le lien</a> aussi.</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     {% set code %}
         <a class="link theme-primary" href="#">Primary</a>
         <a class="link theme-secondary" href="#">Secondary</a>
@@ -33,7 +33,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap gap-3'}) }}
 
-    <h2 class="mt-10">Couleur sur un parent</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleur sur un parent</h2>
     <p class="mt-2">Tous les liens prennent la couleur du parent ; celui qui a son <code>.theme-*</code> garde le sien.</p>
     {% set code %}
         <p class="theme-danger">
@@ -42,7 +42,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Survol et clic</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Survol et clic</h2>
     <p class="mt-2">Le soulignement s'épaissit (1, 2 puis 3px), la couleur ne change pas. <code>btn-link</code> fait pareil.</p>
     {% set code %}
         <a class="link theme-primary" href="#">Un lien</a>
@@ -50,7 +50,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -78,14 +78,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le soulignement montre le lien sans passer par la couleur (WCAG 1.4.1) : le garder dans un texte.</li>
         <li>Le texte du lien dit où il mène, pas « cliquez ici » (WCAG 2.4.4).</li>
         <li><code>&lt;a href&gt;</code> pour changer de page, <code>&lt;button&gt;</code> pour une action.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans link, .theme-* ne fait rien -->
         <a class="theme-primary" href="/aide">Aide</a>
@@ -119,7 +119,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Un <code>&lt;a&gt;</code> sans <code>link</code> suit le navigateur, même sur un fond plein, où il peut être illisible.</li>
         <li>Au survol et au clic, le soulignement passe sur le bas des g, p et y.</li>

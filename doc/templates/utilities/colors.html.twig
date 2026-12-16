@@ -3,10 +3,10 @@
 {% block title %}Colors{% endblock %}
 
 {% block body %}
-    <h1>Colors</h1>
+    <h1 class="color-secondary-emphasis">Colors</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Le fond par <code>bg-*</code> et <code>bg-*-subtle</code>, le texte à part : <code>color-*-contrast</code> sur un fond plein, <code>color-*-emphasis</code> pour un texte coloré, <code>color-*</code> pour une icône.</p>
 
-    <h2 class="mt-10">Fond plein</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Fond plein</h2>
     <p class="mt-2">Toujours la paire <code>bg-*</code> + <code>color-*-contrast</code> : un texte noir ou blanc, le plus lisible.</p>
     {% set code %}
         <p class="bg-primary color-primary-contrast p-2">bg-primary color-primary-contrast</p>
@@ -14,7 +14,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Fond léger</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Fond léger</h2>
     <p class="mt-2">Le texte de la page, ou un texte coloré.</p>
     {% set code %}
         <p class="bg-success-subtle p-2">bg-success-subtle</p>
@@ -22,13 +22,13 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Texte coloré</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Texte coloré</h2>
     {% set code %}
         <p class="color-danger-emphasis">Le mot de passe est trop court.</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Une icône</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une icône</h2>
     <p class="mt-2"><code>color-*</code>, la couleur brute : pour une icône ou un décor, pas pour du texte.</p>
     {% set code %}
         <p class="d-flex align-items-center gap-2">
@@ -38,7 +38,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Liens et boutons sur un fond</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Liens et boutons sur un fond</h2>
     <p class="mt-2">Sur un fond plein, un lien prend la couleur du texte et seul <code>btn-solid</code> se lit.</p>
     {% set code %}
         <div class="bg-primary color-primary-contrast p-4">
@@ -52,13 +52,13 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>La couleur ne dit jamais seule l'information : un texte dit l'erreur ou l'état (WCAG 1.4.1).</li>
         <li><code>color-*-emphasis</code> se lit sur le fond de page et sur <code>bg-*-subtle</code>, dans les deux thèmes.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : un fond plein sans son texte, illisible dans un des thèmes -->
         <section class="bg-warning">…</section>
@@ -88,14 +88,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Pas de préfixe d'écran : ce n'est pas de la mise en page.</li>
         <li>Sur un fond plein, le contour de focus des boutons garde la couleur de leur thème : il peut manquer de contraste.</li>
         <li>Une nouvelle couleur : une <code>--color-&lt;nom&gt;</code> et son nom dans la liste <code>$colors</code> de <code>settings/_colors.scss</code> (recompiler).</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <h3 class="fs-md mt-6">bg-* color-*-contrast</h3>
     <div class="grid gap-2 mt-2">
         {% for color in colors %}

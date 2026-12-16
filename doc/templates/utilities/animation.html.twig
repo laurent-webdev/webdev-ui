@@ -3,10 +3,10 @@
 {% block title %}Animation{% endblock %}
 
 {% block body %}
-    <h1>Animation</h1>
+    <h1 class="color-secondary-emphasis">Animation</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Huit animations d'apparition, d'erreur et de chargement, une classe chacune, sans JavaScript ; coupées quand l'utilisateur demande moins d'animations.</p>
 
-    <h2 class="mt-10">Apparition</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Apparition</h2>
     <p class="mt-2">L'animation se joue quand l'élément s'affiche : au chargement, ou quand le JS retire <code>hidden</code>.</p>
     {% set code %}
         <p class="bg-primary-subtle p-2 animation-fade-in">animation-fade-in</p>
@@ -18,12 +18,12 @@
         <p class="bg-primary-subtle p-2 animation-shake">animation-shake</p>
     {% endset %}
     {% set demo %}
-        <button class="btn" type="button" aria-expanded="false" aria-controls="demo-animations" data-demo-toggle>Afficher / masquer les animations</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" aria-expanded="false" aria-controls="demo-animations" data-demo-toggle>Afficher / masquer les animations</button>
         <div class="d-grid gap-2" id="demo-animations" hidden>{{ code }}</div>
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Chargement</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Chargement</h2>
     <p class="mt-2">Toujours un texte à côté de l'icône.</p>
     {% set code %}
         <p class="d-flex align-items-center gap-2" role="status" aria-live="polite">
@@ -33,7 +33,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Un message qui apparaît</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un message qui apparaît</h2>
     <p class="mt-2">Le JS retire <code>hidden</code> (<code>message.hidden = false</code>) ; la zone <code>role="status"</code> est là dès le chargement.</p>
     {% set code %}
         <div role="status" aria-live="polite">
@@ -42,7 +42,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -70,13 +70,13 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li><code>prefers-reduced-motion: reduce</code> coupe tout (reset) : l'élément apparaît d'un coup, la secousse ne se voit pas, l'icône est figée.</li>
         <li>Une zone <code>role="status"</code> cachée puis affichée avec son message n'est en général pas lue : la zone reste, le message apparaît dedans.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : la secousse seule ne dit pas l'erreur, et ne se voit pas si les animations sont réduites -->
         <input class="form-input animation-shake" type="email" name="email" aria-label="E-mail">
@@ -93,7 +93,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Une animation se joue une fois, à l'affichage : pour la rejouer, cacher puis réafficher l'élément.</li>
         <li>Pas d'animation de disparition : le JS attend la fin avant de cacher (le dialogue et le toast le font).</li>

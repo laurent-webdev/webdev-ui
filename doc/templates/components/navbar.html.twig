@@ -5,10 +5,10 @@
 {% block body %}
     {% set links = ['Accueil', 'Produits', 'Tarifs', 'Contact'] %}
 
-    <h1>Navbar</h1>
+    <h1 class="color-secondary-emphasis">Navbar</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">La barre de navigation du site : son nom, puis ses liens. Sur petit écran, un bouton ouvre les liens dans un drawer ; à partir du breakpoint choisi, ils passent dans la barre.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2">Les liens sont écrits deux fois : dans la barre et dans le drawer. <code>md:navbar-expand</code> : dans la barre à partir de 768px (rétrécir la fenêtre pour voir le passage).</p>
     {% set code %}
         <nav class="navbar md:navbar-expand" aria-label="Principal">
@@ -36,7 +36,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10" id="breakpoint">Quand passer les liens dans la barre</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="breakpoint">Quand passer les liens dans la barre</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="breakpoint" tabindex="0">
         <table class="table">
             <thead>
@@ -73,7 +73,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     <p class="mt-2">La couleur n'apparaît qu'au survol, au clic et sur la page en cours.</p>
     {% set code %}
         <nav class="navbar navbar-expand theme-primary" aria-label="Produits">
@@ -87,7 +87,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'overflow-x-auto'}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     <p class="mt-2">Un fond de la couleur pour la barre ; le drawer garde le fond de la page.</p>
     {% set code %}
         <nav class="navbar-subtle navbar-expand theme-primary" aria-label="Barre subtle">
@@ -107,7 +107,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4 overflow-x-auto'}) }}
 
-    <h2 class="mt-10">Une barre colorée avec un drawer</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une barre colorée avec un drawer</h2>
     <p class="mt-2">Sur <code>navbar-solid</code>, le bouton du menu est un <code>btn-solid</code> d'un autre thème.</p>
     {% set code %}
         <nav class="navbar-solid theme-primary md:navbar-expand" aria-label="Barre colorée">
@@ -133,7 +133,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">En haut de la page</h2>
+    <h2 class="mt-10 color-secondary-emphasis">En haut de la page</h2>
     <p class="mt-2"><code>container</code> sur la navbar aligne son contenu sur celui de la page.</p>
     {% set code %}
         <header class="border-bottom">
@@ -147,7 +147,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -179,7 +179,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Un <code>&lt;nav&gt;</code> avec un <code>aria-label</code> différent pour chaque navigation de la page.</li>
         <li><code>aria-current="page"</code> dans les deux listes ; à l'écran, seulement le fond, sous 3:1 contre la page.</li>
@@ -187,7 +187,7 @@
         <li>Une seule liste se montre à la fois : l'autre n'est ni lue ni prise au clavier.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans aria-label, le lecteur d'écran dit seulement « bouton » -->
         <button class="btn navbar-toggle" type="button" commandfor="menu" command="show-modal"></button>
@@ -228,7 +228,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Élargir la fenêtre avec le drawer ouvert le laisse ouvert.</li>
         <li>Un lien vers une ancre de la même page (#contact) laisse le drawer ouvert.</li>
@@ -237,7 +237,7 @@
         <li>Pas de menu déroulant ni de barre fixée en haut au défilement ; pas de <code>container</code> à l'intérieur de la barre.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les combinaisons</h2>
     <div class="overflow-x-auto">
         {% for variant in ['', '-subtle', '-solid'] %}
             <h3 class="fs-md mt-6">navbar{{ variant }}</h3>

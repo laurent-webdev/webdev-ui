@@ -3,10 +3,10 @@
 {% block title %}Drawer{% endblock %}
 
 {% block body %}
-    <h1>Drawer</h1>
+    <h1 class="color-secondary-emphasis">Drawer</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un panneau qui glisse depuis un bord de l'écran : un <code>&lt;dialog&gt;</code> ouvert en modal, comme le dialogue. La classe dit le bord. Sur un <code>&lt;aside&gt;</code> ou un <code>&lt;nav&gt;</code>, le même panneau reste toujours là.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     {% set code %}
         <button class="btn" type="button" commandfor="drawer-menu" command="show-modal">Menu</button>
         <dialog class="drawer-start" id="drawer-menu" data-dialog closedby="any" aria-labelledby="drawer-menu-titre">
@@ -27,7 +27,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Les autres bords</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Les autres bords</h2>
     <p class="mt-2"><code>drawer-end</code> : toute la hauteur ; <code>drawer-top</code> et <code>drawer-bottom</code> : toute la largeur.</p>
     {% set code %}
         <button class="btn" type="button" commandfor="drawer-droite" command="show-modal">drawer-end</button>
@@ -58,7 +58,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Toujours là, à côté du contenu</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toujours là, à côté du contenu</h2>
     <p class="mt-2">Sur un <code>&lt;aside&gt;</code> : une colonne collée en haut de l'écran. Sous md, il se cache et le même contenu va dans un drawer, ouvert par un bouton.</p>
     {% set code %}
         <button class="btn md:d-none" type="button" commandfor="drawer-filtres" command="show-modal">Filtres</button>
@@ -115,7 +115,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: ''}) }}
 
-    <h2 class="mt-10">Toujours là, contre le bord de l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toujours là, contre le bord de l'écran</h2>
     <p class="mt-2"><code>position-fixed</code> en plus : un menu de côté. Il passe par-dessus la page, le site décale son contenu.</p>
     {% set code %}
         <nav class="drawer-start position-fixed d-none md:d-block" aria-label="Menu">
@@ -129,7 +129,7 @@
         </nav>
     {% endset %}
     {% set demo %}
-        <button class="btn" type="button" aria-expanded="false" aria-controls="drawer-fixed" data-demo-toggle>Afficher / masquer le menu fixé (à droite, à partir de md)</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" aria-expanded="false" aria-controls="drawer-fixed" data-demo-toggle>Afficher / masquer le menu fixé (à droite, à partir de md)</button>
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
     {% set code %}
@@ -140,7 +140,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -175,21 +175,21 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">JavaScript</h2>
+    <h2 class="mt-10 color-secondary-emphasis">JavaScript</h2>
     <p class="mt-2">Le même que le dialogue : avec <code>data-dialog</code>, le panneau glisse vers son bord avant de se fermer. Événements du navigateur : <code>command</code>, <code>cancel</code>, <code>close</code>.</p>
     {% set code %}
         document.getElementById('drawer-menu').addEventListener('close', () => { … });
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'js'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Un <code>&lt;dialog&gt;</code> modal : la page est inactive, Échap ferme, le focus entre dans le panneau puis revient.</li>
         <li><code>aria-labelledby</code> vers le titre ; la croix visible, même avec <code>closedby="any"</code>.</li>
         <li>Toujours là : <code>&lt;nav&gt;</code> pour un menu, <code>&lt;aside&gt;</code> pour un contenu à côté, avec un <code>aria-label</code>.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : un aside ouvert et fermé en JS, il faudrait refaire le focus, Échap et le fond -->
         <aside class="drawer-start" hidden>…</aside>
@@ -212,7 +212,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Les limites du dialogue : fermeture animée seulement avec <code>data-dialog</code>, Échap deux fois, <code>preventDefault()</code> sur <code>cancel</code>, <code>closedby</code> fait par le JS dans Safari, navigateurs récents.</li>
         <li>Pas encore de couleurs ni de tailles.</li>

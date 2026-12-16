@@ -3,16 +3,16 @@
 {% block title %}Badge{% endblock %}
 
 {% block body %}
-    <h1>Badge</h1>
+    <h1 class="color-secondary-emphasis">Badge</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Une étiquette dans le texte, qui suit sa taille. Une variante pour la forme, un <code>.theme-*</code> pour la couleur.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     {% set code %}
         <span class="badge">Brouillon</span>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     {% set code %}
         <span class="badge-solid theme-success">Payée</span>
         <span class="badge-subtle theme-success">Payée</span>
@@ -20,7 +20,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     {% set code %}
         <span class="badge-solid theme-primary">Primary</span>
         <span class="badge-solid theme-secondary">Secondary</span>
@@ -34,7 +34,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">La taille suit le texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">La taille suit le texte</h2>
     <p class="mt-2">0.75em du texte autour, jamais moins de 12px.</p>
     {% set code %}
         <p class="fs-3xl">Titre <span class="badge-solid theme-primary">Nouveau</span></p>
@@ -43,7 +43,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Dans un bouton</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Dans un bouton</h2>
     <p class="mt-2">Le texte <code>visually-hidden</code> dit ce que compte le nombre.</p>
     {% set code %}
         <button class="btn-solid theme-primary" type="button">
@@ -55,7 +55,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">En pastille</h2>
+    <h2 class="mt-10 color-secondary-emphasis">En pastille</h2>
     {% set code %}
         <span class="badge-solid theme-success border-radius-pill">En ligne</span>
         <span class="badge-subtle theme-warning border-radius-pill">En attente</span>
@@ -63,7 +63,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -90,13 +90,13 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le texte du badge dit ce qu'il veut dire : la couleur ne suffit pas (WCAG 1.4.1).</li>
         <li>Un nombre seul a besoin d'un texte <code>visually-hidden</code> (« non lus »).</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une variante sans .theme-* n'a pas de couleur -->
         <span class="badge-subtle">Nouveau</span>
@@ -133,14 +133,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Pas de classes de taille : le badge suit le texte autour.</li>
         <li>En clair, le cadre de <code>badge-subtle</code> se voit à peine : le fond léger délimite le badge.</li>
         <li>Un badge vide reste affiché : le site le cache (<code>hidden</code>) quand le compteur est à 0.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les combinaisons</h2>
     {% for variant in ['solid', 'subtle', 'outline'] %}
         <h3 class="fs-md mt-6">badge-{{ variant }}</h3>
         <p class="d-flex flex-wrap-wrap gap-2 mt-2">

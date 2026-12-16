@@ -3,10 +3,10 @@
 {% block title %}Shadows{% endblock %}
 
 {% block body %}
-    <h1>Shadows</h1>
+    <h1 class="color-secondary-emphasis">Shadows</h1>
     <p class="fs-lg color-neutral-emphasis mb-6"><code>box-shadow-none</code> et <code>box-shadow-xs</code> à <code>-xl</code>, de plus en plus hautes, d'une seule couleur.</p>
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     {% set code %}
         <p class="border-radius-md box-shadow-xs p-4">box-shadow-xs</p>
         <p class="border-radius-md box-shadow-sm p-4">box-shadow-sm</p>
@@ -16,7 +16,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap gap-6 p-6'}) }}
 
-    <h2 class="mt-10">Une carte soulevée</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une carte soulevée</h2>
     <p class="mt-2">La bordure sépare la carte du fond, l'ombre la soulève.</p>
     {% set code %}
         <div class="card box-shadow-md">
@@ -27,14 +27,14 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'p-6'}) }}
 
-    <h2 class="mt-10">Retirer une ombre</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Retirer une ombre</h2>
     <p class="mt-2">Le dialogue, le drawer, le dropdown et le toast ont la leur.</p>
     {% set code %}
         <div class="dropdown box-shadow-none" id="menu" popover>…</div>
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -62,12 +62,12 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Une ombre est décorative : presque invisible en sombre, retirée en contraste élevé. Ce qui montre un élément est une bordure.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : un champ montré par son ombre seule (WCAG 1.4.11) -->
         <input class="box-shadow-sm border-0" type="text" name="nom" aria-label="Nom">
@@ -84,7 +84,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>En sombre, une ombre se voit peu : séparer les blocs par une bordure ou un fond léger.</li>
         <li>Pas d'ombre au survol, colorée ou intérieure : dans le site.</li>

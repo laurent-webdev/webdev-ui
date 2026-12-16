@@ -3,10 +3,10 @@
 {% block title %}Accordion{% endblock %}
 
 {% block body %}
-    <h1>Accordion</h1>
+    <h1 class="color-secondary-emphasis">Accordion</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Des panneaux qui s'ouvrent et se ferment : des <code>&lt;details&gt;</code> natifs, sans JavaScript. Une variante pour la forme, un <code>.theme-*</code> pour la couleur.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2">Le même <code>name</code> : un seul panneau ouvert à la fois.</p>
     {% set code %}
         <div class="accordion">
@@ -26,7 +26,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Plusieurs panneaux ouverts</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Plusieurs panneaux ouverts</h2>
     <p class="mt-2">Sans <code>name</code>.</p>
     {% set code %}
         <div class="accordion">
@@ -46,7 +46,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     <p class="mt-2">La variante colore le titre ; le contenu reste sur le fond de la page.</p>
     {% set code %}
         <div class="accordion-solid theme-primary">
@@ -70,7 +70,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     {% set code %}
         <div class="accordion accordion-xs">
             <details>
@@ -99,7 +99,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -130,14 +130,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le titre se prend au clavier et s'ouvre avec Entrée ou Espace ; le navigateur annonce s'il est ouvert : pas d'<code>aria-expanded</code>.</li>
         <li>La flèche est dessinée en bordures : visible en contraste élevé (Windows).</li>
         <li>Dans Chrome, Ctrl+F ouvre le panneau fermé qui contient le texte cherché.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une variante sans .theme-* n'a pas de couleur -->
         <div class="accordion-solid">…</div>
@@ -177,7 +177,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>L'animation ne marche que dans Chrome et Edge : ailleurs, le panneau s'ouvre d'un coup.</li>
         <li>Un navigateur ancien ignore <code>name</code> : plusieurs panneaux peuvent être ouverts.</li>
@@ -185,7 +185,7 @@
         <li>À la fermeture du dernier panneau, les coins du bas s'arrondissent avant la fin du repli.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les combinaisons</h2>
     {% for variant in ['solid', 'subtle', 'outline'] %}
         <h3 class="fs-md mt-6">accordion-{{ variant }}</h3>
         <div class="grid mt-2">

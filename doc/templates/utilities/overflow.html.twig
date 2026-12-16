@@ -3,10 +3,10 @@
 {% block title %}Overflow{% endblock %}
 
 {% block body %}
-    <h1>Overflow</h1>
+    <h1 class="color-secondary-emphasis">Overflow</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Ce qui dépasse d'une boîte : <code>overflow-*</code>, <code>overflow-x-*</code> et <code>overflow-y-*</code>, en <code>auto</code>, <code>hidden</code>, <code>clip</code> ou <code>visible</code>.</p>
 
-    <h2 class="mt-10">Une zone qui défile</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une zone qui défile</h2>
     <p class="mt-2"><code>overflow-y-auto</code> : une barre de défilement quand le texte dépasse.</p>
     {% set code %}
         <!-- Un parent qui a une hauteur, 8rem ici -->
@@ -21,7 +21,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: ''}) }}
 
-    <h2 class="mt-10">Couper</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couper</h2>
     <p class="mt-2"><code>hidden</code> et <code>clip</code> coupent pareil ; <code>clip</code> ne crée pas de zone de défilement (<code>position-sticky</code> marche encore dedans).</p>
     {% set code %}
         <div class="overflow-hidden border p-2">…</div>
@@ -33,7 +33,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Un tableau large</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un tableau large</h2>
     <p class="mt-2">Pour un tableau, <code>table-responsive</code> fait la même chose : le tableau défile seul sur un petit écran, la page ne déborde pas.</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-label="Tarifs" tabindex="0">
@@ -49,7 +49,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Une animation qui entre par le côté</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une animation qui entre par le côté</h2>
     <p class="mt-2">Pas de barre de défilement pendant le mouvement.</p>
     {% set code %}
         <section class="overflow-x-clip">
@@ -58,13 +58,13 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Une zone qui défile a <code>tabindex="0"</code> (elle se prend au clavier), un <code>role="region"</code> et un nom (<code>aria-label</code> ou <code>aria-labelledby</code>).</li>
         <li>Ce qui est coupé par <code>hidden</code> ou <code>clip</code> est perdu pour l'utilisateur : seulement pour du décor.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : cache la barre, mais aussi le contenu qui dépasse (WCAG 1.4.10), et sticky ne marche plus -->
         <body class="overflow-x-hidden">
@@ -80,7 +80,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>overflow-x-auto</code> (ou <code>-hidden</code>) fait défiler aussi l'autre axe : un menu qui sort de la boîte est coupé. <code>clip</code> n'a pas ce défaut.</li>
         <li>Pas de <code>overflow-scroll</code> (barres toujours affichées) ni de préfixe d'écran.</li>

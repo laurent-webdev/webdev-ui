@@ -3,10 +3,10 @@
 {% block title %}Aspect ratio{% endblock %}
 
 {% block body %}
-    <h1>Aspect ratio</h1>
+    <h1 class="color-secondary-emphasis">Aspect ratio</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Les proportions d'une boîte, la hauteur suit la largeur : <code>aspect-ratio-1x1</code>, <code>-4x3</code>, <code>-16x9</code>, <code>-21x9</code> et <code>-auto</code>.</p>
 
-    <h2 class="mt-10">Valeurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Valeurs</h2>
     {% set code %}
         <div class="grid">
             <p class="bg-primary-subtle p-2 aspect-ratio-1x1 col-6 md:col-3">1x1</p>
@@ -17,27 +17,27 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Une vignette</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une vignette</h2>
     <p class="mt-2">Avec <code>object-fit-cover</code> : l'image n'est pas déformée.</p>
     {% set code %}
         <img class="w-50 aspect-ratio-16x9 object-fit-cover" src="{{ asset('images/demo-landscape.svg') }}" alt="" width="400" height="200">
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Selon l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Selon l'écran</h2>
     <p class="mt-2">Un bandeau plus haut sur téléphone : 4/3, puis 21/9 à partir de md.</p>
     {% set code %}
         <img class="w-100 aspect-ratio-4x3 md:aspect-ratio-21x9 object-fit-cover" src="{{ asset('images/demo-landscape.svg') }}" alt="" width="400" height="200">
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Une vidéo intégrée</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une vidéo intégrée</h2>
     {% set code %}
         <iframe class="w-100 aspect-ratio-16x9" src="https://www.youtube-nocookie.com/embed/…" title="Titre de la vidéo"></iframe>
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : l'image est déformée -->
         <img class="w-100 aspect-ratio-16x9" src="…" alt="…" width="400" height="200">
@@ -53,7 +53,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Un bloc avec du texte grandit si le texte dépasse : le ratio est un minimum (zoom 200 %, texte long).</li>
         <li>Une autre proportion (3/2, 9/16) s'écrit dans le site : <code>aspect-ratio: 3 / 2</code>.</li>

@@ -3,10 +3,10 @@
 {% block title %}Tab{% endblock %}
 
 {% block body %}
-    <h1>Tab</h1>
+    <h1 class="color-secondary-emphasis">Tab</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Une rangée d'onglets qui affichent un panneau à la fois. Le HTML porte l'état de départ, le JavaScript du framework le change au clic et au clavier.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2">Onglet choisi : <code>aria-selected="true"</code> ; les autres : <code>tabindex="-1"</code> et leur panneau <code>hidden</code>.</p>
     {% set code %}
         <div class="tab" role="tablist" aria-label="Mon compte" data-tab>
@@ -26,7 +26,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     <p class="mt-2">La couleur colore le trait de l'onglet choisi et le fond au survol.</p>
     {% set code %}
         <div class="tab theme-primary" role="tablist" aria-label="Commandes" data-tab>
@@ -42,7 +42,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Vertical</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Vertical</h2>
     <p class="mt-2"><code>aria-orientation="vertical"</code> : les onglets s'empilent, ↑ et ↓ marchent aussi. La grille les met à gauche à partir de md.</p>
     {% set code %}
         <div class="grid">
@@ -64,7 +64,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Beaucoup d'onglets</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Beaucoup d'onglets</h2>
     <p class="mt-2">La rangée défile sur le côté, sans passer à la ligne.</p>
     {% set code %}
         <div class="tab" role="tablist" aria-label="Mois" data-tab>
@@ -90,7 +90,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -121,7 +121,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10" id="javascript">JavaScript</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="javascript">JavaScript</h2>
     <p class="mt-2">Rien à écrire : <code>dist/js/webdev-ui.js</code> agit sur les rangées <code>data-tab</code>, aussi celles ajoutées plus tard.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="javascript" tabindex="0">
         <table class="table">
@@ -151,14 +151,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'js'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Clavier : Tab va sur l'onglet choisi, ← → (↑ ↓ en vertical) passent d'un onglet à l'autre, Début et Fin ; Tab suivant va dans le panneau.</li>
         <li>La rangée a un nom (<code>aria-label</code>) : le lecteur d'écran annonce « Profil, onglet, sélectionné, 1 sur 3 ».</li>
         <li>L'onglet choisi se voit sans la couleur : un trait dessous.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : des onglets qui changent de page sont des liens de navigation -->
         <div class="tab" role="tablist" data-tab>
@@ -196,7 +196,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Sans JavaScript, seul le premier panneau se voit : pour un contenu à lire sans JavaScript, un accordéon.</li>
         <li>Sur un fond plein, le trait et le survol ne se voient plus.</li>
@@ -204,7 +204,7 @@
         <li>En écriture de droite à gauche, ← et → ne sont pas inversés.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     {% for color in colors %}
         <div class="tab theme-{{ color }} mt-4" role="tablist" aria-label="theme-{{ color }} (démo)" data-tab>
             <button class="tab-item" id="tab-{{ color }}-1" type="button" role="tab" aria-selected="true" aria-controls="tab-{{ color }}-1-panel">theme-{{ color }}</button>

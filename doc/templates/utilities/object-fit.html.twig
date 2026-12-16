@@ -3,10 +3,10 @@
 {% block title %}Object fit{% endblock %}
 
 {% block body %}
-    <h1>Object fit</h1>
+    <h1 class="color-secondary-emphasis">Object fit</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Comment une image ou une vidéo remplit sa boîte : <code>object-fit-contain</code>, <code>-cover</code>, <code>-fill</code>, <code>-none</code> et <code>-scale-down</code>.</p>
 
-    <h2 class="mt-10">Valeurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Valeurs</h2>
     <p class="mt-2">La même image, deux fois plus large que haute, dans une boîte carrée.</p>
     {% set code %}
         <div class="grid">
@@ -34,14 +34,14 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Un avatar rond</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un avatar rond</h2>
     <p class="mt-2"><code>width</code> donne la taille, <code>aspect-ratio-1x1</code> le carré, <code>object-fit-cover</code> recadre.</p>
     {% set code %}
         <img class="aspect-ratio-1x1 object-fit-cover border-radius-circle" src="{{ asset('images/demo-landscape.svg') }}" alt="" width="96" height="96">
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : l'image n'a pas de boîte à remplir, sa hauteur suit ses proportions -->
         <img class="object-fit-cover" src="…" alt="…" width="400" height="200">
@@ -57,7 +57,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Sur <code>&lt;img&gt;</code> et <code>&lt;video&gt;</code> ; une image de fond se règle par <code>background-size</code>, dans le site.</li>
         <li>Le recadrage est centré : pas d'<code>object-position</code>. Pas de préfixe d'écran.</li>

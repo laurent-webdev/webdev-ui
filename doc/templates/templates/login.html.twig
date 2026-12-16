@@ -3,12 +3,12 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-    <h1>Connexion</h1>
+    <h1 class="color-secondary-emphasis">Connexion</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Une page de connexion en deux moitiés : le club sur un fond plein, le formulaire à côté ; sur petit écran, le formulaire seul.</p>
 
     {{ include('templates/_preview.html.twig', {route: 'app_login_page', name: 'Connexion'}) }}
 
-    <h2 class="mt-10">Ce qu'il utilise</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Ce qu'il utilise</h2>
     <ul class="mt-2" data-hx-boost="true">
         <li><a class="link" href="{{ path('app_grid') }}">Grid</a> : les deux moitiés (<code>lg:col-6</code>), sans écart (<code>gap-0</code>).</li>
         <li><a class="link" href="{{ path('app_colors') }}">Colors</a> : le fond plein et son texte : toujours la paire <code>bg-secondary color-secondary-contrast</code>.</li>

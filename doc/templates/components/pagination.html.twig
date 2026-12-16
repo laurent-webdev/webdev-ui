@@ -3,10 +3,10 @@
 {% block title %}Pagination{% endblock %}
 
 {% block body %}
-    <h1>Pagination</h1>
+    <h1 class="color-secondary-emphasis">Pagination</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Les liens vers les pages d'une liste longue : une liste de liens dans un <code>&lt;nav&gt;</code>, sans JavaScript. Le site écrit les numéros, le framework ne calcule rien.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2"><code>aria-current="page"</code> sur la page affichée, <code>aria-label="Page 2"</code> sur un numéro.</p>
     {% set code %}
         <nav aria-label="Pagination">
@@ -23,7 +23,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     {% set code %}
         <nav aria-label="Pagination subtle">
             <ul class="pagination-subtle theme-primary">
@@ -46,7 +46,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Éléments collés</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Éléments collés</h2>
     <p class="mt-2"><code>pagination-group</code> s'ajoute à <code>pagination</code>, <code>pagination-subtle</code> ou <code>pagination-solid</code>.</p>
     {% set code %}
         <nav aria-label="Pagination groupée">
@@ -63,7 +63,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2">31, 36 et 41px de haut, comme les boutons.</p>
     {% set code %}
         <nav aria-label="Pagination petite">
@@ -90,7 +90,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Première page</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Première page</h2>
     <p class="mt-2">Précédent sans <code>href</code> ni <code>rel</code> : estompé, hors du clavier. Pareil pour Suivant sur la dernière page.</p>
     {% set code %}
         <nav aria-label="Pagination, première page">
@@ -104,7 +104,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Des boutons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Des boutons</h2>
     <p class="mt-2">Quand le JavaScript du site change les résultats sans changer de page : <code>disabled</code>, et <code>aria-current="true"</code> déplacé par le site.</p>
     {% set code %}
         <nav aria-label="Résultats">
@@ -118,7 +118,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -148,14 +148,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Un <code>&lt;nav&gt;</code> avec un <code>aria-label</code> différent pour chaque pagination de la page.</li>
         <li><code>aria-label="Page 2"</code> contient le texte visible : une commande vocale « cliquer 2 » marche (WCAG 2.5.3).</li>
         <li>La page en cours ne se voit que par son fond, sous 3:1 en subtle et sans couleur : <code>pagination-solid</code> ou <code>pagination-group</code> la montrent mieux.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une variante sans .theme-*, la page en cours ne se voit plus -->
         <ul class="pagination-solid">…</ul>
@@ -196,13 +196,13 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Dans <code>pagination-group</code>, sur un écran étroit, le groupe passe à la ligne sans coins arrondis aux bouts de chaque ligne : afficher moins de numéros.</li>
         <li>Dans <code>pagination-group</code>, un élément désactivé pâlit avec son morceau de cadre.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les combinaisons</h2>
     {% for variant in ['subtle', 'solid'] %}
         <h3 class="fs-md mt-6">pagination-{{ variant }}</h3>
         {% for color in colors %}

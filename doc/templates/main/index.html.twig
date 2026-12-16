@@ -3,21 +3,21 @@
 {% block title %}Documentation{% endblock %}
 
 {% block body %}
-    <h1 class="fs-5xl">webdev-ui</h1>
+    <h1 class="fs-5xl color-secondary-emphasis">webdev-ui</h1>
     <p class="fs-xl color-neutral-emphasis mt-4">{{ doc_tagline }}</p>
     <div class="d-flex flex-wrap-wrap gap-3 mt-6" data-hx-boost="true">
-        <a class="btn btn-lg" href="{{ path('app_accordion') }}">Voir les composants</a>
-        <a class="btn btn-lg" href="{{ path('app_variables') }}">Personnaliser</a>
+        <a class="btn-subtle theme-secondary btn-sm" href="{{ path('app_accordion') }}">Voir les composants</a>
+        <a class="btn-subtle theme-secondary btn-sm" href="{{ path('app_variables') }}">Personnaliser</a>
     </div>
 
-    <h2 class="mt-12">Installer</h2>
+    <h2 class="mt-12 color-secondary-emphasis">Installer</h2>
     <p class="mt-2">Trois façons, toujours la dernière version.</p>
 
     <h3 class="fs-md mt-6">Les deux fichiers</h3>
     <p class="mt-2">Le CSS et le JS, déjà compilés, à mettre dans le site. Le JS ne sert qu'aux onglets, aux toasts, aux tooltips et à la fermeture animée des dialogues et des drawers.</p>
     <div class="d-flex flex-wrap-wrap gap-3 mt-4">
-        <a class="btn" href="{{ asset('webdev-ui/css/webdev-ui.min.css') }}" download="webdev-ui.min.css">Télécharger webdev-ui.min.css</a>
-        <a class="btn" href="{{ asset('webdev-ui/js/webdev-ui.min.js') }}" download="webdev-ui.min.js">Télécharger webdev-ui.min.js</a>
+        <a class="btn-subtle theme-secondary btn-sm" href="{{ asset('webdev-ui/css/webdev-ui.min.css') }}" download="webdev-ui.min.css">Télécharger webdev-ui.min.css</a>
+        <a class="btn-subtle theme-secondary btn-sm" href="{{ asset('webdev-ui/js/webdev-ui.min.js') }}" download="webdev-ui.min.js">Télécharger webdev-ui.min.js</a>
     </div>
     {% set code %}
         <link rel="stylesheet" href="css/webdev-ui.min.css">
@@ -35,14 +35,14 @@
     <h3 class="fs-md mt-6">Le skill pour Claude Code</h3>
     <p class="mt-2">Claude Code écrit alors le HTML avec les bonnes classes, dans n'importe quel projet : il a les règles, la doc de chaque composant, les deux fichiers et un script qui repère les classes inventées (souvent celles de Bootstrap ou de Tailwind).</p>
     <div class="d-flex flex-wrap-wrap gap-3 mt-4">
-        <a class="btn" href="{{ path('app_skill_zip') }}" download="webdev-ui-skill.zip">Télécharger webdev-ui-skill.zip</a>
+        <a class="btn-subtle theme-secondary btn-sm" href="{{ path('app_skill_zip') }}" download="webdev-ui-skill.zip">Télécharger webdev-ui-skill.zip</a>
     </div>
     {% set code %}
         unzip -o webdev-ui-skill.zip -d ~/.claude/skills/
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'bash'}) }}
 
-    <h2 class="mt-12">Personnaliser</h2>
+    <h2 class="mt-12 color-secondary-emphasis">Personnaliser</h2>
     <p class="mt-2">Tout est calculé par le navigateur, dans le CSS : on change une variable, et tout ce qui la lit suit, sans rien recompiler.</p>
     {% set code %}
         /* Dans le CSS du site */
@@ -63,7 +63,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'scss'}) }}
 
-    <h2 class="mt-12">Ce qu'il y a dedans</h2>
+    <h2 class="mt-12 color-secondary-emphasis">Ce qu'il y a dedans</h2>
     <div class="grid mt-4" data-hx-boost="true">
         {% for section in doc_sections %}
             <section class="card md:col-6" aria-labelledby="home-{{ section.id }}">
@@ -72,14 +72,14 @@
                 </div>
                 <div class="card-body d-flex flex-wrap-wrap align-items-start gap-2">
                     {% for link in section.links %}
-                        <a class="btn btn-xs" href="{{ path(link[0]) }}">{{ link[1] }}</a>
+                        <a class="btn-subtle theme-secondary btn-xs" href="{{ path(link[0]) }}">{{ link[1] }}</a>
                     {% endfor %}
                 </div>
             </section>
         {% endfor %}
     </div>
 
-    <h2 class="mt-12" id="navigateurs">Navigateurs</h2>
+    <h2 class="mt-12 color-secondary-emphasis" id="navigateurs">Navigateurs</h2>
     <p class="mt-2">Les navigateurs à jour depuis fin 2025, sur ordinateur et sur téléphone (<a class="link" href="https://developer.mozilla.org/fr/docs/Glossary/Baseline/Compatibility">Baseline</a> 2025).</p>
     <div class="table-responsive mt-4" role="region" aria-labelledby="navigateurs" tabindex="0">
         <table class="table">

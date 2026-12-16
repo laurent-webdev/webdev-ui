@@ -3,10 +3,10 @@
 {% block title %}Border{% endblock %}
 
 {% block body %}
-    <h1>Border</h1>
+    <h1 class="color-secondary-emphasis">Border</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Les côtés (<code>border</code>, <code>border-x</code>, <code>border-top</code>…), l'épaisseur (<code>border-1</code> à <code>-5</code>), la couleur (<code>border-*</code>, <code>border-*-emphasis</code>) et les arrondis (<code>border-radius-*</code>).</p>
 
-    <h2 class="mt-10">Côtés</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Côtés</h2>
     {% set code %}
         <p class="border p-4">border</p>
         <p class="border-x p-4">border-x</p>
@@ -18,7 +18,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap gap-4'}) }}
 
-    <h2 class="mt-10">Épaisseur et couleur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Épaisseur et couleur</h2>
     <p class="mt-2">Avec <code>border</code> ou un côté ; l'épaisseur en px.</p>
     {% set code %}
         <p class="border border-2 border-neutral-emphasis p-4">border-2</p>
@@ -27,7 +27,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap gap-4'}) }}
 
-    <h2 class="mt-10">Arrondis</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Arrondis</h2>
     <p class="mt-2">xs 2px, sm 4px, md 6px (celui des composants), lg 8px, xl 10px.</p>
     {% set code %}
         <p class="bg-primary-subtle border-radius-0 p-4">border-radius-0</p>
@@ -40,20 +40,20 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-wrap-wrap align-items-center gap-4'}) }}
 
-    <h2 class="mt-10">Un cercle</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un cercle</h2>
     <p class="mt-2"><code>border-radius-circle</code> sur un élément carré.</p>
     {% set code %}
         <img class="aspect-ratio-1x1 object-fit-cover border-radius-circle" src="{{ asset('images/demo-landscape.svg') }}" alt="" width="96" height="96">
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Un encadré</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un encadré</h2>
     {% set code %}
         <p class="border border-radius-lg p-4">Un bloc séparé du reste de la page.</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Une citation</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une citation</h2>
     <p class="mt-2">Le trait suit le sens d'écriture.</p>
     {% set code %}
         <blockquote class="border-start border-4 border-primary-emphasis ps-4">
@@ -62,7 +62,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Sans le cadre natif</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sans le cadre natif</h2>
     {% set code %}
         <fieldset class="border-0">
             <legend>Préférences</legend>
@@ -71,7 +71,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -97,13 +97,13 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le gris de <code>border</code> et les couleurs brutes <code>border-*</code> sont décoratifs : une bordure qui seule montre un élément prend <code>border-*-emphasis</code> (au moins 3:1, WCAG 1.4.11).</li>
         <li>Un champ de formulaire : <code>form-input</code>, pas <code>border</code>.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans border, il n'y a pas de bordure à colorer ni à épaissir -->
         <div class="border-primary border-2">…</div>
@@ -126,13 +126,13 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>border-1</code> à <code>-5</code> sont en px fixes : changer <code>--border-width</code> ne les change pas.</li>
         <li>Pas d'arrondi par coin, de pointillés ni de préfixe d'écran : dans le site.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <h3 class="fs-md mt-6">border border-*</h3>
     <div class="grid gap-2 mt-2">
         {% for color in colors %}

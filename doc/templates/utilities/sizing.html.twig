@@ -3,10 +3,10 @@
 {% block title %}Sizing{% endblock %}
 
 {% block body %}
-    <h1>Sizing</h1>
+    <h1 class="color-secondary-emphasis">Sizing</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Largeurs en pourcentage du parent (<code>w-25</code> à <code>w-100</code>, <code>w-auto</code>, <code>w-fit-content</code>), <code>min-w-0</code>, <code>h-100</code>, <code>h-100svh</code>, <code>min-h-0</code> et <code>min-h-100svh</code>.</p>
 
-    <h2 class="mt-10">Largeur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Largeur</h2>
     {% set code %}
         <p class="bg-primary-subtle p-2 w-25">w-25</p>
         <p class="bg-primary-subtle p-2 w-33">w-33</p>
@@ -18,14 +18,14 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Selon l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Selon l'écran</h2>
     <p class="mt-2">Toute la largeur sur téléphone, la moitié à partir de md.</p>
     {% set code %}
         <p class="bg-primary-subtle p-2 md:w-50">md:w-50</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Un enfant flex qui rétrécit</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un enfant flex qui rétrécit</h2>
     <p class="mt-2"><code>min-w-0</code> : le texte passe sous la largeur de son mot le plus long.</p>
     {% set code %}
         <div class="d-flex gap-2">
@@ -35,7 +35,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Toute la hauteur du parent</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toute la hauteur du parent</h2>
     <p class="mt-2"><code>h-100</code> demande un parent qui a une hauteur, ici par <code>aspect-ratio-21x9</code>.</p>
     {% set code %}
         <div class="d-flex align-items-start gap-2 aspect-ratio-21x9 border">
@@ -45,7 +45,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Le pied de page en bas de l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Le pied de page en bas de l'écran</h2>
     <p class="mt-2">Même quand la page est courte.</p>
     {% set code %}
         <body class="d-flex flex-direction-column min-h-100svh">
@@ -55,7 +55,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">L'en-tête et le pied toujours visibles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">L'en-tête et le pied toujours visibles</h2>
     <p class="mt-2">La mise en page de cette doc : sur grand écran, seul le contenu défile ; sur petit écran et en zoom, toute la page.</p>
     {% set code %}
         <body class="d-flex flex-direction-column min-h-100svh lg:h-100svh">
@@ -79,13 +79,13 @@
         <li><code>position-relative</code> : un texte <code>visually-hidden</code> défile avec le contenu au lieu d'allonger la page.</li>
     </ul>
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Une hauteur fixe sur un bloc de texte le coupe en zoom 200 % ou quand l'utilisateur agrandit l'interligne (WCAG 1.4.4 et 1.4.12).</li>
         <li>Au clavier, une zone qui défile se prend avec <code>tabindex="0"</code>, ou par un lien qu'elle contient.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : 100 % du parent plus les marges, le bloc dépasse -->
         <div class="w-100 mx-4">…</div>
@@ -101,7 +101,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>h-100</code> ne fait rien si le parent n'a pas de hauteur : la hauteur en % devient auto.</li>
         <li>Pas d'autres hauteurs (un bandeau à la moitié de l'écran) : dans le site, en svh.</li>

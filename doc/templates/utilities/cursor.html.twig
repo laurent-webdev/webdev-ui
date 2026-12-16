@@ -3,10 +3,10 @@
 {% block title %}Cursor{% endblock %}
 
 {% block body %}
-    <h1>Cursor</h1>
+    <h1 class="color-secondary-emphasis">Cursor</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Le pointeur de la souris au survol : <code>cursor-pointer</code>, <code>cursor-help</code>, <code>cursor-grab</code>…</p>
 
-    <h2 class="mt-10">Valeurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Valeurs</h2>
     <p class="mt-2">Survoler chaque case.</p>
     {% set code %}
         <p class="bg-primary-subtle p-2 cursor-auto">cursor-auto</p>
@@ -23,14 +23,14 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Une case à cocher et son texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une case à cocher et son texte</h2>
     <p class="mt-2">Le libellé coche la case : la main le dit.</p>
     {% set code %}
         <label class="cursor-pointer"><input class="form-checkbox" type="checkbox" name="demo-cursor"> Recevoir les nouveautés</label>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : un faux bouton, sans focus au clavier ni rôle (WCAG 2.1.1 et 4.1.2) -->
         <div class="cursor-pointer" onclick="…">Valider</div>
@@ -39,7 +39,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Sans effet au tactile : il n'y a pas de pointeur.</li>
         <li>Pas de <code>cursor-not-allowed</code> : un élément désactivé a <code>pointer-events: none</code>, la souris passe au travers et garde la flèche.</li>

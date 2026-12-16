@@ -3,10 +3,10 @@
 {% block title %}Form{% endblock %}
 
 {% block body %}
-    <h1>Form</h1>
+    <h1 class="color-secondary-emphasis">Form</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Les champs du navigateur, mis en forme : <code>form-input</code> sur <code>input</code>, <code>select</code> et <code>textarea</code> ; cases, boutons radio et range colorés par le thème ; un switch dessiné. Le navigateur vérifie les champs, sans JavaScript.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2"><code>form-field</code> empile le libellé, le champ et son aide.</p>
     {% set code %}
         <div class="form-field">
@@ -17,7 +17,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Un formulaire</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un formulaire</h2>
     <p class="mt-2">La grille place les champs côte à côte. Envoyer vide : le navigateur s'arrête sur le premier champ obligatoire.</p>
     {% set code %}
         <form class="grid">
@@ -52,7 +52,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Champs de texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Champs de texte</h2>
     {% set code %}
         <div class="form-field">
             <label for="f-texte">Texte (text)</label>
@@ -81,7 +81,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Nombres et dates</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Nombres et dates</h2>
     {% set code %}
         <div class="form-field">
             <label for="f-quantite">Quantité (number)</label>
@@ -110,7 +110,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Listes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Listes</h2>
     <p class="mt-2">Avec <code>multiple</code> ou <code>size</code>, la liste est affichée en entier.</p>
     {% set code %}
         <div class="form-field">
@@ -153,7 +153,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Fichier, couleur et range</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Fichier, couleur et range</h2>
     {% set code %}
         <div class="form-field">
             <label for="f-fichier">Fichier (file)</label>
@@ -170,7 +170,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Cases et boutons radio</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Cases et boutons radio</h2>
     <p class="mt-2">Un <code>&lt;fieldset class="fieldset form-field"&gt;</code> et une <code>&lt;legend&gt;</code> ; la case dans son libellé.</p>
     {% set code %}
         <fieldset class="fieldset form-field">
@@ -187,7 +187,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">États</h2>
+    <h2 class="mt-10 color-secondary-emphasis">États</h2>
     {% set code %}
         <div class="form-field">
             <label for="f-obligatoire">Obligatoire (required)</label>
@@ -204,7 +204,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Erreur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Erreur</h2>
     <p class="mt-2"><code>aria-invalid="true"</code> pose le thème danger ; le message, relié par <code>aria-describedby</code>, commence par « Erreur : ».</p>
     {% set code %}
         <div class="form-field">
@@ -215,7 +215,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Libellé à côté</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Libellé à côté</h2>
     <p class="mt-2">Une grille : le libellé en <code>md:col-3</code>, le champ en <code>md:col-9</code> ; une case dans un <code>&lt;div&gt;</code> de sa colonne.</p>
     {% set code %}
         <div class="grid row-gap-3 align-items-center">
@@ -234,7 +234,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Groupe</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Groupe</h2>
     <p class="mt-2">Un champ, des boutons et des textes collés sur une ligne ; le champ prend la place qui reste.</p>
     {% set code %}
         <div class="form-field">
@@ -269,7 +269,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Switch</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Switch</h2>
     <p class="mt-2">Une case avec <code>role="switch"</code>, sans JavaScript. <code>form-switch</code> sans couleur, <code>form-switch-solid</code> avec un <code>.theme-*</code>.</p>
     {% set code %}
         <fieldset class="fieldset form-field">
@@ -282,7 +282,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Une liste de réglages</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Une liste de réglages</h2>
     {% set code %}
         <div class="theme-primary">
             <label class="d-flex justify-content-space-between align-items-center gap-4 py-2 border-bottom">Mode sombre <input class="form-switch-solid" type="checkbox" role="switch" name="reglage-sombre"></label>
@@ -291,7 +291,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     <p class="mt-2">Le cadre des champs, le bouton du champ fichier, la case cochée, le range et le switch allumé prennent la couleur du thème.</p>
     {% set code %}
         <form class="form-field theme-primary">
@@ -306,7 +306,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2"><code>form-sm</code>, <code>form-md</code> ou <code>form-lg</code> sur un parent : tout ce qu'il contient (31, 36, 41px).</p>
     {% set code %}
         <form class="form-sm form-field">
@@ -347,7 +347,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex flex-direction-column gap-4'}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -391,7 +391,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Chaque champ a un libellé visible, relié par <code>for</code> et <code>id</code> ou qui le contient ; le placeholder n'est pas un libellé.</li>
         <li>Un groupe de cases ou de boutons radio va dans un <code>&lt;fieldset&gt;</code> avec une <code>&lt;legend&gt;</code>.</li>
@@ -402,7 +402,7 @@
         <li>En clair, le cadre gris des champs et les couleurs pleines sont sous 3:1 sur le fond de la page.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans libellé, le placeholder disparaît dès la saisie -->
         <input class="form-input" type="email" name="email" placeholder="Adresse e-mail">
@@ -481,7 +481,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>En refonte : les bulles d'erreur, les cases et le fieldset sont ceux du navigateur.</li>
         <li><code>aria-invalid</code> ne change que les champs : une case ou un switch en erreur gardent leur aspect.</li>
@@ -491,7 +491,7 @@
         <li>Un groupe ne passe pas à la ligne : des textes et des boutons courts. Un dropdown se met après le groupe, pas dedans.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <div class="grid mt-2">
         <div class="form-field sm:col-6 lg:col-4">
             <label for="form-theme-none">sans thème</label>

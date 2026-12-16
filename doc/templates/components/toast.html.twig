@@ -3,7 +3,7 @@
 {% block title %}Toast{% endblock %}
 
 {% block body %}
-    <h1>Toast</h1>
+    <h1 class="color-secondary-emphasis">Toast</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Des messages courts qui s'empilent dans un coin de l'écran, puis se ferment seuls. Le site ajoute le toast dans un conteneur ; le minuteur est en CSS.</p>
 
     {# Le conteneur de la page, et le toast des démos de position et du dialogue #}
@@ -15,14 +15,14 @@
         </div>
     </template>
 
-    <h2 class="mt-10">Le conteneur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Le conteneur</h2>
     <p class="mt-2">Une fois dans la page, vide au chargement, à la fin du <code>&lt;body&gt;</code>.</p>
     {% set code %}
         <div class="toast-container" role="status" aria-live="polite" aria-atomic="false" popover="manual" data-toast></div>
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2">Un texte dans un seul élément, puis la croix <code>data-toast-close</code>. Il se ferme après 5 secondes, en pause au survol et au focus.</p>
     {% set code %}
         <div class="toast">
@@ -32,12 +32,12 @@
     {% endset %}
     {% set demo %}
         {{ code }}
-        <button class="btn" type="button" data-demo-toast="toast-defaut">Afficher dans le coin</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" data-demo-toast="toast-defaut">Afficher dans le coin</button>
         <template id="toast-defaut">{{ code }}</template>
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10">Variantes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Variantes</h2>
     <p class="mt-2">La croix : <code>btn-close-solid</code> sur <code>toast-solid</code>, <code>btn-close-subtle</code> sur les autres.</p>
     {% set code %}
         <div class="toast-solid theme-danger">
@@ -55,12 +55,12 @@
     {% endset %}
     {% set demo %}
         {{ code }}
-        <button class="btn" type="button" data-demo-toast="toast-variantes">Afficher dans le coin</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" data-demo-toast="toast-variantes">Afficher dans le coin</button>
         <template id="toast-variantes">{{ code }}</template>
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10">Avec une action</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Avec une action</h2>
     <p class="mt-2">Un lien ou un autre bouton que la croix : pas de minuteur, il reste jusqu'à la croix (WCAG 2.2.1).</p>
     {% set code %}
         <div class="toast">
@@ -75,12 +75,12 @@
     {% endset %}
     {% set demo %}
         {{ code }}
-        <button class="btn" type="button" data-demo-toast="toast-action">Afficher dans le coin</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" data-demo-toast="toast-action">Afficher dans le coin</button>
         <template id="toast-action">{{ code }}</template>
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10">Ajouter un toast en JavaScript</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Ajouter un toast en JavaScript</h2>
     <p class="mt-2">Un <code>&lt;template&gt;</code> par message ; le site en ajoute une copie au conteneur. Un texte qui change : <code>textContent</code>, jamais <code>innerHTML</code>.</p>
     {% set code %}
         <template id="toast-enregistre">
@@ -97,7 +97,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'js'}) }}
 
-    <h2 class="mt-10">Position</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Position</h2>
     <p class="mt-2"><code>toast-container-top</code> et <code>toast-container-start</code> se combinent. Sans elles, en bas à droite.</p>
     {% set code %}
         <div class="toast-container toast-container-top" id="toasts-haut" role="status" aria-live="polite" aria-atomic="false" popover="manual" data-toast></div>
@@ -105,14 +105,14 @@
         <div class="toast-container toast-container-top toast-container-start" id="toasts-haut-gauche" role="status" aria-live="polite" aria-atomic="false" popover="manual" data-toast></div>
     {% endset %}
     {% set demo %}
-        <button class="btn" type="button" data-demo-toast="toast-modele" data-demo-toast-container="toasts-haut">toast-container-top</button>
-        <button class="btn" type="button" data-demo-toast="toast-modele" data-demo-toast-container="toasts-gauche">toast-container-start</button>
-        <button class="btn" type="button" data-demo-toast="toast-modele" data-demo-toast-container="toasts-haut-gauche">Les deux</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" data-demo-toast="toast-modele" data-demo-toast-container="toasts-haut">toast-container-top</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" data-demo-toast="toast-modele" data-demo-toast-container="toasts-gauche">toast-container-start</button>
+        <button class="btn-subtle theme-secondary btn-sm" type="button" data-demo-toast="toast-modele" data-demo-toast-container="toasts-haut-gauche">Les deux</button>
         {{ code }}
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10">Depuis un dialogue</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Depuis un dialogue</h2>
     <p class="mt-2">Le dialogue modal passe devant le conteneur de la page : il a le sien, sans <code>popover</code>.</p>
     {% set code %}
         <dialog class="dialog dialog-sm" id="dialog-profil" data-dialog closedby="any" aria-labelledby="dialog-profil-titre">
@@ -141,7 +141,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -175,7 +175,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10" id="javascript">JavaScript</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="javascript">JavaScript</h2>
     <p class="mt-2">Rien à écrire : <code>dist/js/webdev-ui.js</code> ouvre les conteneurs au chargement et retire les toasts fermés. Pas d'événement. Un conteneur ajouté plus tard : <code>showPopover()</code>.</p>
     <div class="table-responsive mt-2" role="region" aria-labelledby="javascript" tabindex="0">
         <table class="table">
@@ -194,7 +194,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le conteneur est une zone <code>role="status"</code> présente dès le chargement : chaque toast ajouté est lu, sans interrompre.</li>
         <li><code>aria-atomic="false"</code> : seul le nouveau toast est lu, pas toute la pile.</li>
@@ -202,7 +202,7 @@
         <li>Le toast ne prend pas le focus ; animations réduites : ni glissement ni fondu, mais il reste 5 secondes.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une variante sans .theme-* n'a pas de fond -->
         <div class="toast-subtle">…</div>
@@ -247,7 +247,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'js'}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Fermé à la croix au clavier, le focus repart au début de la page.</li>
         <li>Quand un toast part, ceux d'au-dessus descendent d'un coup. Pas de limite au nombre de toasts.</li>
@@ -255,7 +255,7 @@
         <li>Sur <code>toast-solid</code>, le contour de focus de la croix est sous 3:1 en sombre.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les combinaisons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les combinaisons</h2>
     {% for variant in ['solid', 'subtle', 'outline'] %}
         <h3 class="fs-md mt-6">toast-{{ variant }}</h3>
         <div class="grid gap-3 mt-2">

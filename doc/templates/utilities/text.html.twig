@@ -3,10 +3,10 @@
 {% block title %}Text{% endblock %}
 
 {% block body %}
-    <h1>Text</h1>
+    <h1 class="color-secondary-emphasis">Text</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Alignement, soulignement, casse, retour à la ligne et texte coupé : <code>text-align-*</code>, <code>text-decoration-*</code>, <code>text-transform-*</code>, <code>text-wrap-*</code>, <code>text-truncate</code> et <code>overflow-wrap-anywhere</code>.</p>
 
-    <h2 class="mt-10">Alignement</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Alignement</h2>
     {% set code %}
         <p class="text-align-start">text-align-start</p>
         <p class="text-align-center">text-align-center</p>
@@ -15,7 +15,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Un menu sans soulignement</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un menu sans soulignement</h2>
     <p class="mt-2">Seul dans un menu, un lien se reconnaît sans soulignement.</p>
     {% set code %}
         <nav class="d-flex gap-4" aria-label="Exemple">
@@ -25,7 +25,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Casse</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Casse</h2>
     {% set code %}
         <p class="text-transform-uppercase">écrit en minuscules dans le HTML</p>
         <p class="text-transform-lowercase">Écrit Avec Des Majuscules Dans Le HTML</p>
@@ -34,7 +34,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Titres et paragraphes équilibrés</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Titres et paragraphes équilibrés</h2>
     <p class="mt-2"><code>text-wrap-balance</code> égalise les lignes ; <code>text-wrap-pretty</code> évite un mot seul sur la dernière.</p>
     {% set code %}
         <p class="fs-xl text-wrap-balance">Un titre assez long pour passer sur deux lignes</p>
@@ -42,7 +42,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Sur une seule ligne</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sur une seule ligne</h2>
     <p class="mt-2">Le bouton garde son texte sur une ligne ; sur un petit écran, il passe sous le nom.</p>
     {% set code %}
         <div class="d-flex flex-wrap-wrap align-items-center gap-2">
@@ -52,7 +52,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Texte coupé</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Texte coupé</h2>
     <p class="mt-2">Une ligne, et trois points ; dans un flex, il rétrécit sans <code>min-w-0</code>.</p>
     {% set code %}
         <div class="d-flex align-items-center gap-2">
@@ -62,7 +62,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Mots longs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Mots longs</h2>
     <p class="mt-2"><code>overflow-wrap-anywhere</code> coupe une adresse, dans un flex ou une cellule de tableau.</p>
     {% set code %}
         <div class="d-flex gap-2">
@@ -72,14 +72,14 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Dans un texte, un lien garde son soulignement : sans lui, il ne se voit que par sa couleur (WCAG 1.4.1).</li>
         <li><code>text-truncate</code> cache la fin à l'écran (les lecteurs d'écran la lisent) : le texte entier se lit ailleurs. <code>title</code> ne s'affiche ni au clavier ni au tactile.</li>
         <li>Un long texte en majuscules se lit mal, surtout avec une dyslexie : les majuscules pour quelques mots.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : un lien sans soulignement au milieu d'un texte -->
         <p>Lisez <a class="link text-decoration-none" href="…">nos conditions</a> avant de commander.</p>
@@ -116,7 +116,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Le reset met déjà <code>text-wrap: balance</code> sur les titres et <code>pretty</code> sur <code>p</code>, <code>li</code>, <code>figcaption</code>, <code>blockquote</code> et <code>dd</code>.</li>
         <li><code>text-wrap-balance</code> n'équilibre que les textes courts (6 lignes au plus dans Chrome) ; <code>text-wrap-pretty</code> n'est pas encore dans tous les navigateurs.</li>

@@ -3,10 +3,10 @@
 {% block title %}Vertical align{% endblock %}
 
 {% block body %}
-    <h1>Vertical align</h1>
+    <h1 class="color-secondary-emphasis">Vertical align</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">L'alignement vertical d'un élément dans une ligne de texte ou dans une cellule de tableau : <code>vertical-align-*</code>.</p>
 
-    <h2 class="mt-10">Dans une ligne de texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Dans une ligne de texte</h2>
     <p class="mt-2">Un carré de 24px à côté du texte.</p>
     {% set code %}
         <p>Texte xg <svg class="color-primary vertical-align-baseline" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor"/></svg> baseline</p>
@@ -18,7 +18,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Dans un tableau</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Dans un tableau</h2>
     <p class="mt-2">Une cellule est centrée par défaut, dans <code>table</code> aussi ; sur un <code>&lt;tbody&gt;</code> ou un <code>&lt;tr&gt;</code>, la classe vaut pour toutes ses cellules (sans effet sur le <code>&lt;table&gt;</code>).</p>
     {% set code %}
         <table>
@@ -37,7 +37,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, html: demo, class: ''}) }}
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans effet sur un enfant flex ou grid -->
         <div class="d-flex"><img class="vertical-align-middle" src="…" alt="…"></div>
@@ -53,7 +53,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>middle</code> aligne sur le milieu des minuscules : une icône peut paraître un peu haute ou basse selon la police.</li>
         <li>Pas de <code>sub</code> ni de <code>super</code> : les balises <code>&lt;sub&gt;</code> et <code>&lt;sup&gt;</code>.</li>

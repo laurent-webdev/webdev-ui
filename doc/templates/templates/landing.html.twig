@@ -3,12 +3,12 @@
 {% block title %}Page d'accueil{% endblock %}
 
 {% block body %}
-    <h1>Page d'accueil</h1>
+    <h1 class="color-secondary-emphasis">Page d'accueil</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">La page d'accueil d'un site : une barre de navigation, ce qu'on vend et deux actions, des arguments, les étapes sur une bande de couleur, les tarifs, des avis, les questions et une inscription à la lettre.</p>
 
     {{ include('templates/_preview.html.twig', {route: 'app_landing_page', name: 'Page d\'accueil'}) }}
 
-    <h2 class="mt-10">Ce qu'il utilise</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Ce qu'il utilise</h2>
     <ul class="mt-2" data-hx-boost="true">
         <li><a class="link" href="{{ path('app_navbar') }}">Navbar</a> : dans un <code>container</code>, les liens dans un drawer avant md.</li>
         <li><a class="link" href="{{ path('app_card') }}">Card</a> : <code>card-subtle</code> pour la fiche du café, <code>card-outline</code> pour la formule mise en avant ; dans une grille, les cartes ont la même hauteur.</li>

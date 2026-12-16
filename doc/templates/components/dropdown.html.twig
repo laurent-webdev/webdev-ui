@@ -3,10 +3,10 @@
 {% block title %}Dropdown{% endblock %}
 
 {% block body %}
-    <h1>Dropdown</h1>
+    <h1 class="color-secondary-emphasis">Dropdown</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un menu qui s'ouvre sous un bouton : un <code>popover</code> natif, sans JavaScript. Échap ou un clic à côté le ferment.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2"><code>popovertarget</code> sur le bouton, <code>popover</code> et le même <code>id</code> sur le menu.</p>
     {% set code %}
         <button class="btn" type="button" popovertarget="menu-compte">Mon compte</button>
@@ -20,7 +20,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     <p class="mt-2">La couleur n'apparaît qu'au survol et au clic. Sur le menu, elle vaut pour tous ses éléments ; sur un élément, pour lui seul.</p>
     {% set code %}
         <button class="btn" type="button" popovertarget="menu-couleur">Mon compte</button>
@@ -33,7 +33,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Un panneau libre</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un panneau libre</h2>
     {% set code %}
         <button class="btn" type="button" popovertarget="menu-libre">Filtres</button>
         <div class="dropdown p-4" id="menu-libre" popover>
@@ -42,7 +42,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Au bord de l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Au bord de l'écran</h2>
     <p class="mt-2">Sans la place à droite, le menu s'aligne sur la fin du bouton ; en bas de la page, il s'ouvre au-dessus.</p>
     {% set code %}
         <button class="btn" type="button" popovertarget="menu-bord">Mon compte</button>
@@ -53,7 +53,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-flex justify-content-end'}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -86,7 +86,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Le navigateur annonce que le bouton ouvre un panneau et s'il est ouvert : pas d'<code>aria-expanded</code> à écrire.</li>
         <li>Tab passe du bouton au menu, Échap le ferme et rend le focus au bouton.</li>
@@ -94,7 +94,7 @@
         <li>Un menu de navigation va dans un <code>&lt;nav aria-label="…"&gt;</code>, avec son bouton ; un bouton à icône seule (⋮) a un <code>aria-label</code>.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : redondant, et faux dès l'ouverture (l'attribut écrit ne change pas) -->
         <button type="button" popovertarget="menu" aria-expanded="false">Menu</button>
@@ -137,7 +137,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Placé par le positionnement CSS par ancre (Baseline 2026) ; dans un navigateur plus ancien, il s'ouvre en haut de la page, centré, hors de la vue si la page a défilé.</li>
         <li>Placé sur la page, il défile avec elle : près du bas de l'écran, il s'ouvre quand même dessous et se voit en faisant défiler.</li>
@@ -146,7 +146,7 @@
         <li>Pas encore de tailles, de titres de groupe ni de sous-menus.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <div class="mt-2">
         <button class="btn" type="button" popovertarget="menu-toutes-couleurs">Une couleur par élément</button>
         <div class="dropdown" id="menu-toutes-couleurs" popover>

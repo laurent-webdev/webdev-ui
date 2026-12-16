@@ -3,10 +3,10 @@
 {% block title %}Breakpoints{% endblock %}
 
 {% block body %}
-    <h1>Breakpoints</h1>
+    <h1 class="color-secondary-emphasis">Breakpoints</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Six largeurs d'écran. Une classe sans préfixe vaut pour tous les écrans ; avec un préfixe (<code>md:</code>), à partir de cette largeur.</p>
 
-    <h2 class="mt-10">Exemple</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Exemple</h2>
     <p class="mt-2">En colonne sur téléphone, en ligne à partir de md (768px).</p>
     {% set code %}
         <div class="d-flex flex-direction-column md:flex-direction-row gap-4">
@@ -17,14 +17,14 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Plusieurs préfixes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Plusieurs préfixes</h2>
     <p class="mt-2">Le plus grand qui correspond à l'écran gagne.</p>
     {% set code %}
         <p class="bg-primary-subtle p-2 md:p-6 lg:p-12">p-2 md:p-6 lg:p-12</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10" id="les-largeurs">Les largeurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="les-largeurs">Les largeurs</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="les-largeurs" tabindex="0">
         <table class="table">
             <thead>
@@ -46,7 +46,7 @@
         </table>
     </div>
 
-    <h2 class="mt-10">Changer une largeur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Changer une largeur</h2>
     <p class="mt-2">Dans le SCSS du site, avec le projet entier : Sass recompile le framework avec ces largeurs.</p>
     {% set code %}
         // Le SCSS du site
@@ -55,10 +55,10 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'scss'}) }}
 
-    <h2 class="mt-10">Quelles classes ont un préfixe</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Quelles classes ont un préfixe</h2>
     <p class="mt-2">La mise en page seulement : display, flex, grille (<code>col-*</code>), espacements, gap, largeur et hauteur, aspect-ratio, <code>position-*</code> et alignement du texte.</p>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sm: ne veut pas dire « petit écran », mais « à partir de 576px » -->
         <div class="sm:d-none">…</div>
@@ -74,7 +74,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>En rem : quand l'utilisateur agrandit le texte de son navigateur, la page passe plus tôt en version mobile (Chrome et Firefox ; Safari reste en px).</li>
         <li><code>var()</code> ne marche pas dans une media query : les largeurs sont des variables SCSS (<code>settings/_breakpoints.scss</code>), les changer demande de recompiler le SCSS.</li>

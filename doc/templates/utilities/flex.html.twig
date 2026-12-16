@@ -3,10 +3,10 @@
 {% block title %}Flex{% endblock %}
 
 {% block body %}
-    <h1>Flex</h1>
+    <h1 class="color-secondary-emphasis">Flex</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Les propriétés du flex au nom complet : <code>flex-direction-*</code>, <code>justify-content-*</code>, <code>align-items-*</code>, <code>align-self-*</code>, <code>flex-wrap-*</code>, <code>flex-grow-*</code> et <code>flex-shrink-*</code>.</p>
 
-    <h2 class="mt-10">Direction</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Direction</h2>
     <p class="mt-2">En colonne sur téléphone, en ligne à partir de md.</p>
     {% set code %}
         <div class="d-flex flex-direction-column md:flex-direction-row gap-2">
@@ -17,7 +17,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Sur la ligne</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sur la ligne</h2>
     <p class="mt-2"><code>justify-content-*</code> : le cadre montre le parent.</p>
     {% set code %}
         <div class="d-flex justify-content-start gap-2 border"><p class="bg-primary-subtle p-2">start</p><p class="bg-primary-subtle p-2">start</p></div>
@@ -26,7 +26,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">L'espace qui reste</h2>
+    <h2 class="mt-10 color-secondary-emphasis">L'espace qui reste</h2>
     <p class="mt-2"><code>space-between</code>, <code>-around</code> et <code>-evenly</code> : la différence se voit aux bords.</p>
     {% set code %}
         <div class="d-flex justify-content-space-between border"><p class="bg-primary-subtle p-2">Un</p><p class="bg-primary-subtle p-2">Deux</p><p class="bg-primary-subtle p-2">Trois</p></div>
@@ -35,7 +35,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">En hauteur</h2>
+    <h2 class="mt-10 color-secondary-emphasis">En hauteur</h2>
     <p class="mt-2"><code>align-items-*</code> : le premier bloc est plus haut.</p>
     {% set code %}
         <div class="d-flex align-items-start gap-2 border"><p class="bg-primary-subtle px-2 py-6">haut</p><p class="bg-primary-subtle p-2">start</p></div>
@@ -46,7 +46,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Un enfant à part</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un enfant à part</h2>
     <p class="mt-2"><code>align-self-*</code> passe devant le <code>align-items-*</code> du parent.</p>
     {% set code %}
         <div class="d-flex align-items-start gap-2 border">
@@ -57,7 +57,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Un bouton dans une colonne</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un bouton dans une colonne</h2>
     <p class="mt-2">En colonne, un enfant s'étire ; <code>align-self-start</code> le garde à sa taille.</p>
     {% set code %}
         <div class="d-flex flex-direction-column gap-2">
@@ -67,7 +67,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Passer à la ligne</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Passer à la ligne</h2>
     {% set code %}
         <div class="d-flex flex-wrap-wrap gap-2">
             <p class="bg-primary-subtle p-2">Étiquette</p>
@@ -79,7 +79,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Prendre la place qui reste</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Prendre la place qui reste</h2>
     <p class="mt-2"><code>flex-grow-1</code> : le texte s'étire ; <code>flex-shrink-0</code> : le bouton garde sa taille.</p>
     {% set code %}
         <div class="d-flex align-items-center gap-2">
@@ -89,12 +89,12 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Pas de <code>order-*</code> ni de <code>*-reverse</code> : l'ordre affiché suit le HTML, celui du clavier et du lecteur d'écran (WCAG 1.3.2).</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans d-flex, les classes du flex ne font rien -->
         <div class="justify-content-space-between">…</div>
@@ -110,7 +110,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li><code>start</code> et <code>end</code> suivent le sens d'écriture (pas <code>flex-start</code> ni <code>left</code>).</li>
         <li>Pas de <code>align-content-*</code> : rarement utile ; dans le site.</li>

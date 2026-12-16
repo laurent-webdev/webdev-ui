@@ -5,10 +5,10 @@
 {% block body %}
     {% set fruits = {'Pommes': 12, 'Poires': 7, 'Prunes': 140, 'Kiwis': 3} %}
 
-    <h1>Table</h1>
+    <h1 class="color-secondary-emphasis">Table</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un tableau de données natif : <code>table</code> sur le <code>&lt;table&gt;</code>, les autres balises sans classe. Des options qui se combinent, trois tailles, un <code>.theme-*</code> pour la couleur.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     <p class="mt-2"><code>&lt;caption&gt;</code> pour le nom, <code>&lt;th scope&gt;</code> pour les en-têtes, <code>text-align-end</code> pour les nombres.</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="commandes-legende" tabindex="0">
@@ -35,7 +35,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Rayures et survol</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Rayures et survol</h2>
     <p class="mt-2"><code>table-striped</code> et <code>table-hover</code> s'ajoutent à <code>table</code>.</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="stock-legende" tabindex="0">
@@ -55,7 +55,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Traits</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Traits</h2>
     <p class="mt-2"><code>table-bordered</code> : un trait autour de chaque cellule ; <code>table-borderless</code> : aucun trait.</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="bordered-legende" tabindex="0">
@@ -85,7 +85,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-6'}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     <p class="mt-2">Un fond léger et des traits de la couleur ; le texte reste celui de la page.</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="stock-theme-legende" tabindex="0">
@@ -104,7 +104,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2">Le padding des cellules : 32, 40 et 48px par ligne. Le texte garde sa taille (<code>fs-sm</code> pour le réduire).</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="taille-sm-legende" tabindex="0">
@@ -137,7 +137,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-6'}) }}
 
-    <h2 class="mt-10">Cellules sur plusieurs lignes</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Cellules sur plusieurs lignes</h2>
     <p class="mt-2">Les cellules sont centrées en hauteur, comme en natif ; <code>vertical-align-top</code> sur le <code>&lt;tbody&gt;</code> les met en haut (sur un <code>&lt;tr&gt;</code> pour une ligne, sur une cellule pour elle seule).</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="livraisons-legende" tabindex="0">
@@ -167,7 +167,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-6'}) }}
 
-    <h2 class="mt-10">Trop large pour l'écran</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Trop large pour l'écran</h2>
     <p class="mt-2"><code>table-responsive</code> sur le <code>&lt;div&gt;</code> autour : le tableau défile dedans, ses <code>visually-hidden</code> aussi, la page ne déborde pas. <code>tabindex="0"</code> : les flèches le font défiler.</p>
     {% set code %}
         <div class="table-responsive" role="region" aria-labelledby="ventes-legende" tabindex="0">
@@ -196,7 +196,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: ''}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -225,14 +225,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Un <code>&lt;table&gt;</code> natif : le lecteur d'écran annonce lignes et colonnes, pas d'<code>aria-*</code> à écrire.</li>
         <li><code>&lt;caption&gt;</code> nomme le tableau (sans légende visible : <code>aria-label</code>) ; <code>&lt;th scope&gt;</code> relie chaque cellule à ses en-têtes.</li>
         <li>La zone qui défile se prend au clavier (<code>tabindex="0"</code>) et a un nom (<code>role="region"</code>, <code>aria-labelledby</code>).</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : une option sans table, ni padding ni traits -->
         <table class="table-striped">…</table>
@@ -289,7 +289,7 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Sur un fond plein, le texte de la carte passe sur le fond léger du tableau et peut devenir illisible.</li>
         <li>Les coins de <code>table-bordered</code> sont carrés.</li>
@@ -297,7 +297,7 @@
         <li>Sur un écran tactile, la ligne touchée garde le fond du survol jusqu'au toucher suivant.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <div class="grid mt-2">
         <div class="table-responsive md:col-4" role="region" aria-labelledby="couleurs-sans-theme" tabindex="0">
             <table class="table table-striped table-hover">

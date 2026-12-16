@@ -3,10 +3,10 @@
 {% block title %}List{% endblock %}
 
 {% block body %}
-    <h1>List</h1>
+    <h1 class="color-secondary-emphasis">List</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Une liste encadrée, un trait entre les éléments : du texte, ou des liens et des boutons cliquables sur toute la ligne.</p>
 
-    <h2 class="mt-10">Du texte</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Du texte</h2>
     {% set code %}
         <ul class="list">
             <li>Un élément</li>
@@ -16,7 +16,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Des liens et des boutons</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Des liens et des boutons</h2>
     <p class="mt-2"><code>list-item</code> sur le lien ou le bouton : toute la ligne se clique.</p>
     {% set code %}
         <ul class="list">
@@ -28,7 +28,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Couleurs et élément en cours</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs et élément en cours</h2>
     <p class="mt-2">La couleur n'apparaît qu'au survol, au clic et sur l'élément en cours (<code>aria-current</code>). Sur la liste, elle vaut pour tous ses éléments ; sur un élément, pour lui seul.</p>
     {% set code %}
         <nav aria-label="Mon compte">
@@ -42,7 +42,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Sans bordure</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sans bordure</h2>
     <p class="mt-2">Pour un menu de côté, ou une liste dans une carte qui a déjà son cadre.</p>
     {% set code %}
         <nav aria-label="Paramètres">
@@ -55,7 +55,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2">Le padding, le texte et l'interligne : des lignes de 26, 33, 40 et 47px. Sans classe : md.</p>
     {% set code %}
         <ul class="list list-xs">
@@ -77,7 +77,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Un texte et un badge</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Un texte et un badge</h2>
     {% set code %}
         <ul class="list">
             <li><a class="list-item d-flex justify-content-space-between align-items-center gap-2" href="#">Messages <span class="badge-subtle theme-primary">12<span class="visually-hidden"> non lus</span></span></a></li>
@@ -86,7 +86,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10">Sans style</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sans style</h2>
     <p class="mt-2"><code>list-unstyled</code>, seule : ni puces, ni retrait, ni cadre ; le lecteur d'écran l'annonce toujours comme une liste. L'écart vient de la grille ou du flex.</p>
     {% set code %}
         <ul class="list-unstyled d-grid gap-2">
@@ -102,7 +102,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-4'}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -135,14 +135,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Un <code>&lt;ul&gt;</code> et des <code>&lt;li&gt;</code> : le lecteur d'écran annonce « liste, 3 éléments ».</li>
         <li>Une liste de navigation va dans un <code>&lt;nav aria-label="…"&gt;</code> ; <code>aria-current="page"</code> sur le lien de la page affichée.</li>
         <li>L'élément en cours n'est montré que par la couleur de son fond, sous 3:1 contre la page (WCAG 1.4.1 et 1.4.11) ; le lecteur d'écran l'annonce.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : sans <ul> ni <li>, pas de liste annoncée, pas de traits -->
         <div class="list">
@@ -178,14 +178,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>Sans puces par <code>list-style-type: ""</code> : la liste reste annoncée dans Safari d'après un test de 2023, à vérifier avec VoiceOver.</li>
         <li>Un <code>&lt;ol class="list"&gt;</code> ou <code>list-unstyled</code> perd ses numéros.</li>
         <li>Pas encore de liste horizontale ni de titres de groupe.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <ul class="list mt-2">
         <li><button class="list-item" type="button">sans thème (neutral)</button></li>
         {% for theme in ['primary', 'secondary', 'accent', 'success', 'danger', 'warning', 'info', 'inverse'] %}

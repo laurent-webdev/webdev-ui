@@ -3,16 +3,16 @@
 {% block title %}Spinner{% endblock %}
 
 {% block body %}
-    <h1>Spinner</h1>
+    <h1 class="color-secondary-emphasis">Spinner</h1>
     <p class="fs-lg color-neutral-emphasis mb-6">Un cercle qui tourne pendant un chargement, de la couleur et de la taille du texte. Toujours avec un texte, dans un <code>role="status"</code>.</p>
 
-    <h2 class="mt-10">Par défaut</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Par défaut</h2>
     {% set code %}
         <p role="status" aria-live="polite"><span class="spinner"></span> Chargement…</p>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Couleurs</h2>
     <p class="mt-2">Les utilitaires <code>color-*-emphasis</code>.</p>
     {% set code %}
         <p role="status" aria-live="polite"><span class="spinner color-primary-emphasis"></span> Chargement…</p>
@@ -21,7 +21,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Tailles</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Tailles</h2>
     <p class="mt-2">Le spinner suit la taille du texte : les utilitaires <code>fs-*</code>.</p>
     {% set code %}
         <p class="fs-sm" role="status" aria-live="polite"><span class="spinner"></span> Chargement…</p>
@@ -30,13 +30,13 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code, class: 'd-grid gap-2'}) }}
 
-    <h2 class="mt-10">Dans un bouton</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Dans un bouton</h2>
     {% set code %}
         <button class="btn-solid theme-primary" type="button"><span class="spinner"></span> Envoi…</button>
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Sans texte visible</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Sans texte visible</h2>
     <p class="mt-2"><code>visually-hidden</code> : caché à l'écran, lu par les lecteurs d'écran.</p>
     {% set code %}
         <p role="status" aria-live="polite">
@@ -46,7 +46,7 @@
     {% endset %}
     {{ include('_example.html.twig', {code: code}) }}
 
-    <h2 class="mt-10" id="variables">Variables</h2>
+    <h2 class="mt-10 color-secondary-emphasis" id="variables">Variables</h2>
     <div class="table-responsive mt-2" role="region" aria-labelledby="variables" tabindex="0">
         <table class="table">
             <thead>
@@ -71,14 +71,14 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code, language: 'css'}) }}
 
-    <h2 class="mt-10">Accessibilité</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Accessibilité</h2>
     <ul class="mt-2">
         <li>Un texte (visible ou <code>visually-hidden</code>) dans un <code>role="status" aria-live="polite"</code> : le lecteur d'écran l'annonce.</li>
         <li>La zone <code>role="status"</code> est dans la page avant que le JS du site y mette le spinner : elle n'est annoncée que quand son contenu change.</li>
         <li>Les animations réduites figent le cercle : c'est le texte qui dit que ça charge.</li>
     </ul>
 
-    <h2 class="mt-10">À éviter</h2>
+    <h2 class="mt-10 color-secondary-emphasis">À éviter</h2>
     {% set code %}
         <!-- Non : seul, il n'est pas annoncé, et il est figé si les animations sont réduites -->
         <span class="spinner"></span>
@@ -96,12 +96,12 @@
     {% endset %}
     {{ include('_code.html.twig', {code: code}) }}
 
-    <h2 class="mt-10">Limites</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Limites</h2>
     <ul class="mt-2">
         <li>La vitesse est celle de <code>animation-spin</code> : <code>--animation-spin-duration</code> règle les deux.</li>
     </ul>
 
-    <h2 class="mt-10">Toutes les couleurs</h2>
+    <h2 class="mt-10 color-secondary-emphasis">Toutes les couleurs</h2>
     <div class="grid gap-2 mt-2">
         {% for color in colors %}
             <p class="col-6 md:col-4"><span class="spinner color-{{ color }}-emphasis"></span> color-{{ color }}-emphasis</p>
